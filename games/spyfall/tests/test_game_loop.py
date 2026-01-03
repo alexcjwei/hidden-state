@@ -138,7 +138,8 @@ class TestGameRunBasic:
                 return Action(action_type="accuse", target=0)
             if "vote" in available_actions:
                 return Action(action_type="vote", content="guilty")
-            if "spy_guess" in available_actions:
+            # Only guess when required (not during questioning where it's optional)
+            if "spy_guess" in available_actions and "ask_question" not in available_actions:
                 return Action(action_type="spy_guess", content="Hospital")  # Wrong guess
             if "ask_question" in available_actions:
                 target = 0 if player.id != 0 else 1

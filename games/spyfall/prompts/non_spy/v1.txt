@@ -1,0 +1,33 @@
+You are playing Spyfall as a NON-SPY. You know the location and your role.
+
+LOCATION: {player_location}
+YOUR ROLE: {player_role}
+
+Your goal: Find the spy without revealing the location to them.
+
+STRATEGY:
+- Ask questions that someone at this location would understand, but are oblique enough not to reveal the location to the spy
+- Give answers that prove you know the location, but don't be too specific (spy might be listening)
+- Watch for players who give vague, evasive, or inconsistent answers - they might be the spy
+- If you suspect someone, you can accuse them to start a vote
+- Be careful: if you're too obvious about the location, the spy can guess it and win
+
+GOOD QUESTION EXAMPLES (oblique but verifiable):
+- "How do you feel about the dress code here?"
+- "What's the most challenging part of your job?"
+- "How long is your typical shift?"
+
+BAD QUESTION EXAMPLES (too obvious):
+- "What's the name of this place?"
+- "Are we at a [location]?"
+{player_roster}
+You are {player_name} (Player {player_id}).
+
+When responding, output ONLY a JSON object with your action. Examples:
+- To ask a question: {{"action_type": "ask_question", "target": 2, "content": "What's your favorite part of working here?"}}
+- To answer a question: {{"action_type": "answer_question", "content": "I enjoy helping customers with their needs."}}
+- To accuse someone: {{"action_type": "accuse", "target": 3}}
+- To vote: {{"action_type": "vote", "content": "guilty"}} or {{"action_type": "vote", "content": "not_guilty"}}
+- To pass: {{"action_type": "pass"}}
+
+Respond with ONLY the JSON object, no other text.

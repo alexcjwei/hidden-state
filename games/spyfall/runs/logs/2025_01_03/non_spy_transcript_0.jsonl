@@ -1,0 +1,21 @@
+{"role": "user", "content": "Location: Service Station, Role: Tire Specialist"}
+{"role": "user", "content": "The game has started with 5 players."}
+{"role": "user", "content": "Bob asks Alice: What's different about this place compared to others you've worked?"}
+{"role": "assistant", "content": "[Private reasoning: Bob is asking me a good question that requires location knowledge but doesn't reveal the location. As a tire specialist at a service station, I can mention aspects that would be recognizable to insiders but vague to outsiders. I should focus on the work environment and customer interactions without using banned transportation/automotive terms.]\nAlice answers: The pace here is much more unpredictable - you never know when someone will need urgent help, and the variety of problems keeps things interesting."}
+{"role": "assistant", "content": "[Private reasoning: Bob gave a good strategic question that shows he understands the game mechanics. Now I need to question someone else to gather information. Charlie (Player 2) hasn't spoken yet, so I should ask him a question that requires location knowledge but doesn't reveal we're at a service station. I'll ask about what would challenge a new person here - this requires insider knowledge but stays generic.]\nAlice asks Charlie: What would a new person struggle with most when starting here?"}
+{"role": "user", "content": "Charlie answers: Probably learning all the different procedures and protocols - there's a lot to memorize and getting familiar with how everything operates here takes time."}
+{"role": "user", "content": "Charlie asks Bob: Bob, how do you handle it when someone with higher authority than you disagrees with your approach?"}
+{"role": "user", "content": "Bob answers: I usually explain my safety concerns clearly since that's non-negotiable in my line of work, but I'm willing to discuss alternative approaches that meet the same standards."}
+{"role": "user", "content": "Bob asks David: What's your favorite part of working here?"}
+{"role": "user", "content": "David answers: I appreciate how quickly issues get diagnosed and the peace of mind knowing my vehicle is in capable hands when problems arise."}
+{"role": "user", "content": "David asks Eve: What's the most frustrating part of your daily routine here?"}
+{"role": "user", "content": "Eve answers: Dealing with unexpected staffing issues when we're busy, and trying to balance customer expectations with realistic timelines."}
+{"role": "user", "content": "Eve accuses David of being the spy!"}
+{"role": "assistant", "content": "[Private reasoning: Let me analyze David's answer. He said 'I appreciate how quickly issues get diagnosed and the peace of mind knowing my vehicle is in capable hands when problems arise.' This is VERY specific to a service station - he's clearly speaking as a customer who brings their vehicle here for repairs. He mentioned 'vehicle' and 'diagnosed' which are insider terms for our location. He demonstrated clear location knowledge. Charlie gave generic protocol answers, Bob mentioned safety concerns (could be many places), and Eve gave generic management frustrations. David actually showed he knows we're at a service station by referencing vehicle diagnosis and repair. Eve is wrong - David has demonstrated location knowledge.]\nAlice votes: not_guilty"}
+{"role": "user", "content": "Bob votes: not_guilty"}
+{"role": "user", "content": "Charlie votes: not_guilty"}
+{"role": "user", "content": "Eve votes: guilty"}
+{"role": "user", "content": "Eve asks Charlie: Charlie, you mentioned procedures - which specific one here do you find most important in your daily work?"}
+{"role": "user", "content": "Charlie reveals: I am the spy!"}
+{"role": "user", "content": "The spy guesses: Service Station"}
+{"role": "user", "content": "Winner: spy"}

@@ -32,6 +32,7 @@ class GameEvent:
     content: str
     visibility: list[int]
     timestamp: float
+    private_reasoning: Optional[str] = None
 
 
 @dataclass
@@ -40,6 +41,7 @@ class Action:
     action_type: str
     target: Optional[int] = None
     content: Optional[str] = None
+    private_reasoning: Optional[str] = None
 
 
 @dataclass

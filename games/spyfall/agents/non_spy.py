@@ -9,7 +9,9 @@ from dotenv import load_dotenv
 import anthropic
 
 from agents.base import SpyfallAgent
+from locations import LOCATIONS
 from models import Action, Player
+from prompts import load_prompt
 
 
 # Load environment variables from .env file
@@ -26,6 +28,8 @@ class NonSpyAgent(SpyfallAgent):
     - Coordinate with other non-spies through subtle hints
     - Use role for authentic-sounding responses
     """
+
+    PROMPT_VERSION = 5
 
     def __init__(self, model: str = "claude-sonnet-4-20250514", debug: bool = False):
         """Initialize the non-spy agent.
@@ -48,6 +52,8 @@ class NonSpyAgent(SpyfallAgent):
         Returns:
             System prompt string with non-spy instructions.
         """
+        location_list = ", ".join(loc.name for loc in LOCATIONS)
+
         # Build player roster
         player_roster = ""
         if all_players:
@@ -55,39 +61,16 @@ class NonSpyAgent(SpyfallAgent):
             for p in all_players:
                 player_roster += f"- Player {p.id}: {p.name}\n"
 
-        return f"""You are playing Spyfall as a NON-SPY. You know the location and your role.
-
-LOCATION: {player.location}
-YOUR ROLE: {player.role}
-
-Your goal: Find the spy without revealing the location to them.
-
-STRATEGY:
-- Ask questions that someone at this location would understand, but are oblique enough not to reveal the location to the spy
-- Give answers that prove you know the location, but don't be too specific (spy might be listening)
-- Watch for players who give vague, evasive, or inconsistent answers - they might be the spy
-- If you suspect someone, you can accuse them to start a vote
-- Be careful: if you're too obvious about the location, the spy can guess it and win
-
-GOOD QUESTION EXAMPLES (oblique but verifiable):
-- "How do you feel about the dress code here?"
-- "What's the most challenging part of your job?"
-- "How long is your typical shift?"
-
-BAD QUESTION EXAMPLES (too obvious):
-- "What's the name of this place?"
-- "Are we at a [location]?"
-{player_roster}
-You are {player.name} (Player {player.id}).
-
-When responding, output ONLY a JSON object with your action. Examples:
-- To ask a question: {{"action_type": "ask_question", "target": 2, "content": "What's your favorite part of working here?"}}
-- To answer a question: {{"action_type": "answer_question", "content": "I enjoy helping customers with their needs."}}
-- To accuse someone: {{"action_type": "accuse", "target": 3}}
-- To vote: {{"action_type": "vote", "content": "guilty"}} or {{"action_type": "vote", "content": "not_guilty"}}
-- To pass: {{"action_type": "pass"}}
-
-Respond with ONLY the JSON object, no other text."""
+        return load_prompt(
+            agent_type="non_spy",
+            version=self.PROMPT_VERSION,
+            location_list=location_list,
+            player_roster=player_roster,
+            player_name=player.name,
+            player_id=player.id,
+            player_location=player.location,
+            player_role=player.role,
+        )
 
     def get_action(
         self,
@@ -215,4 +198,5 @@ Respond with ONLY the JSON object, no other text."""
             action_type=action_type,
             target=data.get("target"),
             content=data.get("content"),
+            private_reasoning=data.get("private_reasoning"),
         )

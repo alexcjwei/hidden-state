@@ -76,18 +76,18 @@ class TestNonSpyAgentSystemPrompt:
         # Should mention verifying or testing others
         assert any(word in prompt_lower for word in ["verify", "test", "check", "question", "prove"])
 
-    def test_system_prompt_does_not_include_location_list(self):
-        """System prompt should NOT include the full location list (non-spy knows the location)."""
+    def test_system_prompt_includes_location_list(self):
+        """System prompt SHOULD include the full location list so non-spy knows what not to reveal."""
         agent = NonSpyAgent()
         player = Player(id=1, name="Player1", is_spy=False, role="Teller", location="Bank")
 
         prompt = agent.get_system_prompt(player)
 
-        # Count how many locations are mentioned - should be very few (just the actual location)
+        # Non-spy needs the full location list to know what info could distinguish their location
         location_names = [loc.name for loc in LOCATIONS]
         locations_found = sum(1 for name in location_names if name in prompt)
-        # Only the actual location should be mentioned, maybe a couple others in examples
-        assert locations_found <= 3, "Non-spy prompt should not list all locations"
+        # Should have most/all locations mentioned
+        assert locations_found >= 20, "Non-spy prompt should include the location list"
 
     def test_system_prompt_includes_player_roster(self):
         """System prompt should include list of all players when provided."""

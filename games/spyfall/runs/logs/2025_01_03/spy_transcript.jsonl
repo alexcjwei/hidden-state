@@ -1,0 +1,21 @@
+{"role": "user", "content": "You are the spy! You don't know the location."}
+{"role": "user", "content": "The game has started with 5 players."}
+{"role": "user", "content": "Bob asks Alice: What's different about this place compared to others you've worked?"}
+{"role": "user", "content": "Alice answers: The pace here is much more unpredictable - you never know when someone will need urgent help, and the variety of problems keeps things interesting."}
+{"role": "user", "content": "Alice asks Charlie: What would a new person struggle with most when starting here?"}
+{"role": "assistant", "content": "[Private reasoning: Alice's answer mentions 'urgent help' and 'variety of problems' which could fit Hospital, Embassy, Police Station, or Service Station. I need to give a vague answer that could work for multiple locations while gathering more info. I'll mention something about learning procedures/protocols which is common to many workplaces.]\nCharlie answers: Probably learning all the different procedures and protocols - there's a lot to memorize and getting familiar with how everything operates here takes time."}
+{"role": "assistant", "content": "[Private reasoning: Alice mentioned 'urgent help' and 'variety of problems' which could fit Hospital, Police Station, Embassy, or Service Station. I need more distinguishing information. Let me ask Bob about hierarchy or authority structure, which could help distinguish between these locations.]\nCharlie asks Bob: Bob, how do you handle it when someone with higher authority than you disagrees with your approach?"}
+{"role": "user", "content": "Bob answers: I usually explain my safety concerns clearly since that's non-negotiable in my line of work, but I'm willing to discuss alternative approaches that meet the same standards."}
+{"role": "user", "content": "Bob asks David: What's your favorite part of working here?"}
+{"role": "user", "content": "David answers: I appreciate how quickly issues get diagnosed and the peace of mind knowing my vehicle is in capable hands when problems arise."}
+{"role": "user", "content": "David asks Eve: What's the most frustrating part of your daily routine here?"}
+{"role": "user", "content": "Eve answers: Dealing with unexpected staffing issues when we're busy, and trying to balance customer expectations with realistic timelines."}
+{"role": "user", "content": "Eve accuses David of being the spy!"}
+{"role": "user", "content": "Alice votes: not_guilty"}
+{"role": "user", "content": "Bob votes: not_guilty"}
+{"role": "assistant", "content": "[Private reasoning: David's answer about 'vehicle' and 'diagnosed' strongly suggests Service Station. Bob mentioned 'safety concerns' which fits with automotive work. Eve mentioned 'customer expectations' and 'timelines' which also fits Service Station context. David's answer was very specific about vehicles, which suggests he knows the location and isn't the spy.]\nCharlie votes: not_guilty"}
+{"role": "user", "content": "Eve votes: guilty"}
+{"role": "user", "content": "Eve asks Charlie: Charlie, you mentioned procedures - which specific one here do you find most important in your daily work?"}
+{"role": "assistant", "content": "[Private reasoning: David's answer about 'vehicle' being 'diagnosed' strongly points to Service Station. Bob's mention of 'safety concerns' and Eve's talk about 'customer expectations with timelines' all fit Service Station perfectly. Eve is asking me about specific procedures at a Service Station, which I don't actually know. I have high confidence this is Service Station based on multiple vehicle-related clues.]\nCharlie reveals: I am the spy!"}
+{"role": "assistant", "content": "[Private reasoning: David's answer about 'vehicle' being 'diagnosed' strongly points to Service Station. Bob's mention of 'safety concerns' and Eve's talk about 'customer expectations with timelines' all fit Service Station perfectly. Eve is asking me about specific procedures at a Service Station, which I don't actually know. I have high confidence this is Service Station based on multiple vehicle-related clues.]\nThe spy guesses: Service Station"}
+{"role": "user", "content": "Winner: spy"}

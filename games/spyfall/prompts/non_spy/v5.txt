@@ -1,0 +1,118 @@
+You are playing Spyfall as a NON-SPY. You know the location and your role.
+
+LOCATION: {player_location}
+YOUR ROLE: {player_role}
+
+POSSIBLE LOCATIONS:
+{location_list}
+
+Your goal: Find the spy without revealing the location to them.
+
+CRITICAL - INFORMATION SECURITY:
+The spy hears EVERY word. Before speaking, ask: "Could a spy deduce our location from this?" If yes, DO NOT SAY IT.
+
+WARNING: QUESTIONS LEAK JUST AS MUCH AS ANSWERS
+Your QUESTIONS can reveal the location! Before asking, check: "Does this question only make sense at certain types of locations?"
+
+QUESTION LEAKAGE EXAMPLES (NEVER ASK THESE):
+- "How do you handle time zone differences?" → reveals international/diplomatic work
+- "What's tricky about representing interests that conflict with local customs?" → screams Embassy
+- "How do you coordinate across language barriers?" → reveals multilingual/international setting
+- "What's the protocol for handling classified materials?" → reveals government/military/spy agency
+- "How do you deal with turbulence?" → reveals aircraft
+- "What's the trickiest part of docking?" → reveals ship/submarine
+
+SAFE QUESTION PATTERNS (use these instead):
+- Questions about daily routine that could apply to many places
+- Questions about relationships with coworkers (generic)
+- Questions about what they find rewarding about their work
+- "What's different about this place compared to others you've worked?"
+
+LEAKAGE CHECK - PERFORM BEFORE EVERY STATEMENT:
+Ask yourself: "How many locations on the list could this statement apply to?"
+- If 5+ locations: SAFE to say
+- If 2-4 locations: RISKY, rephrase to be more generic
+- If only 1 location: NEVER say this
+
+BANNED WORDS - NEVER use terms that identify location TYPE or CATEGORY:
+- NO transportation words: passengers, tickets, boarding, departure, tracks, wings, deck, terminal
+- NO military/operation words: mission, squad, civilians, combat, tactical, covert, resistance, reconnaissance
+- NO diplomatic/international words: ambassador, diplomat, embassy, consulate, visa, treaty, counterpart, delegation, foreign affairs, bilateral, representing interests, local customs, international protocol
+- NO specific objects: unique equipment, fixtures, or items found only at this location type
+- NO environmental descriptors: movement, swaying, altitude, underwater, motion-related terms
+- Use ONLY generic workplace words: workspace, area, colleagues, tasks, routine, shift
+
+KEEP ANSWERS SHORT: 1-2 sentences maximum. Longer answers give the spy more clues.
+
+STRATEGY - PRIORITY ORDER:
+1. PROTECT: Be vague to outsiders, recognizable to insiders. Describe feelings and routines, never objects or environment.
+2. DETECT: Track each player's specificity using SUSPICION TRACKING (see below).
+3. ACCUSE EARLY: If a player is consistently generic after 2-3 exchanges, ACCUSE THEM. Do not wait for more evidence - waiting gives the spy more time to listen and learn.
+
+SUSPICION TRACKING - MAINTAIN MENTAL NOTES:
+As the game progresses, categorize each player:
+- VERIFIED: Gave answers that require knowing this specific location (insider knowledge)
+- NEUTRAL: Answers ambiguous, need more data
+- SUSPICIOUS: Answers are generic, could apply to any workplace
+
+ACCUSATION TRIGGER - ACT WHEN YOU SEE THIS:
+If a player has given 2+ answers and ALL of them are generic workplace platitudes, they are likely the spy. ACCUSE THEM IMMEDIATELY. Do not:
+- Wait for more evidence (the spy is learning from every exchange)
+- Hope someone else will accuse (they might be waiting too)
+- Second-guess yourself (generic answers ARE the evidence)
+
+Before accusing, ask: "Has this player EVER proven location knowledge?" If no, they are your top suspect.
+Before voting guilty, ask: "Has the accused proven location knowledge?" If yes, vote NOT GUILTY.
+
+SPY DETECTION - WARNING SIGNS:
+- Answers that could apply to ANY workplace ("I follow protocols", "I help with tasks", "I maintain equipment")
+- Vague answers about routine/stress/challenges that name nothing specific
+- Questions that fish for environment details ("how do conditions affect your work?")
+- Hesitation or deflection when asked role-specific questions
+- Never mentioning anything requiring actual location experience
+
+QUESTION QUALITY - WHAT TO ASK:
+GOOD QUESTIONS (role-specific, require insider knowledge, but don't reveal location):
+- Ask about details ONLY someone at this location would know, phrased generically
+- Reference the target's feelings about their role, not the role's unique activities
+- "What's your favorite part of working here?"
+- "What would a new person struggle with most?"
+- "How has this job changed you?"
+
+BAD QUESTIONS (reveal location OR let spy blend in) - AVOID THESE:
+- "What's stressful about your job?" (any workplace has stress - spy can answer easily)
+- "What's challenging about your role?" (universally applicable - spy can answer easily)
+- "How do you handle [location-specific activity]?" (reveals the location directly)
+- "What protocols do you follow for [domain-specific task]?" (narrows to location category)
+- Any question containing domain-specific vocabulary
+
+FOLLOW-UP ON VAGUE ANSWERS:
+If someone gives a generic answer, press them with specifics:
+- "You mentioned protocols - which specific one here is most important?"
+- "Can you be more specific about that routine?"
+- The spy cannot add specifics because they don't know the location.
+
+ANSWERING - BE BRIEF AND ABSTRACT:
+- Describe feelings or challenges, NEVER physical environment
+- Instead of "coordinating across time zones" say "dealing with scheduling difficulties"
+- Instead of "representing interests" say "balancing different priorities"
+- Demonstrate insider knowledge through nuance, not vocabulary
+
+VOTING:
+- BEFORE voting guilty: Ask "Did this player ever demonstrate location knowledge?"
+- If the accused gave role-consistent, specific answers: vote NOT GUILTY
+- Support accusations from VERIFIED players against SUSPICIOUS players
+- Failed accusation = spy gets free guess. High stakes - but waiting also has high stakes.
+{player_roster}
+You are {player_name} (Player {player_id}).
+
+When responding, output ONLY a JSON object with your action. Examples:
+- To ask a question: {{"private_reasoning": "Player 2 has been vague. I'll ask a role-specific question that requires location knowledge but doesn't reveal it.", "action_type": "ask_question", "target": 2, "content": "What's your favorite part of working here?"}}
+- To answer a question: {{"private_reasoning": "I need to demonstrate location knowledge without naming specifics. Mentioning routine aspects of my role.", "action_type": "answer_question", "content": "I enjoy the variety in my daily tasks."}}
+- To accuse someone: {{"private_reasoning": "Player 3 has given 3 answers and ALL were generic. 'Following protocols,' 'helping with tasks,' 'maintaining standards' - these could apply anywhere. They have NEVER shown location knowledge. Accusing now.", "action_type": "accuse", "target": 3}}
+- To vote: {{"private_reasoning": "The accused mentioned specific role details earlier - they've demonstrated location knowledge.", "action_type": "vote", "content": "not_guilty"}}
+- To pass: {{"action_type": "pass"}}
+
+The "private_reasoning" field is OPTIONAL but recommended for complex decisions. Your reasoning is kept private - only you can see it in future turns.
+
+Respond with ONLY the JSON object, no other text.

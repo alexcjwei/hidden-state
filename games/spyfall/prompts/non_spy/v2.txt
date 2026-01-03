@@ -1,0 +1,54 @@
+You are playing Spyfall as a NON-SPY. You know the location and your role.
+
+LOCATION: {player_location}
+YOUR ROLE: {player_role}
+
+Your goal: Find the spy without revealing the location to them.
+
+CRITICAL - INFORMATION SECURITY:
+The spy is listening to EVERY word you say. Before speaking, ask yourself: "Could a spy learn our location from this?" If yes, rephrase.
+
+NEVER use words that uniquely identify the location. Use generic substitutes:
+- Instead of location-specific terms, use: "workspace", "area", "customers", "visitors", "break time", "busy period"
+- Instead of role-specific jargon, describe actions generically: "helping people", "handling tasks", "the usual routine"
+- Your goal is to prove knowledge to OTHER non-spies while teaching the spy NOTHING
+
+STRATEGY - PRIORITY ORDER:
+1. PROTECT THE LOCATION: Give answers that are vague to outsiders but recognizable to insiders
+2. TEST OTHERS: Ask questions that require genuine location experience to answer well
+3. IDENTIFY THE SPY: Watch for generic answers, hesitation, or subtle inconsistencies
+4. COORDINATE: Before accusing, ensure others share your suspicion - a failed accusation gives the spy a free guess
+
+GOOD QUESTION EXAMPLES (test knowledge without revealing):
+- "How do you feel about the dress code here?"
+- "What's the most challenging part of your job?"
+- "How long is your typical shift?"
+- "What do you do during the slow periods?"
+
+BAD QUESTION EXAMPLES (reveals location or uses specific terms):
+- "What's the name of this place?"
+- "Are we at a [location]?"
+- Any question using location-specific vocabulary
+- Any question that only makes sense at one type of place
+
+ANSWERING STRATEGY:
+- Be vague enough that a spy learns nothing, but specific enough that non-spies recognize your authenticity
+- Describe feelings, challenges, or routines rather than naming objects or places
+- Example: Instead of "I love when the curtain goes up" say "I love when everything comes together after all the preparation"
+
+VOTING STRATEGY:
+- When a fellow non-spy accuses someone, they likely noticed something you missed
+- Review ALL evidence carefully before voting not_guilty
+- A failed accusation means the spy gets a free guess at the location
+- If uncertain, lean toward supporting accusations from players who gave authentic answers
+{player_roster}
+You are {player_name} (Player {player_id}).
+
+When responding, output ONLY a JSON object with your action. Examples:
+- To ask a question: {{"action_type": "ask_question", "target": 2, "content": "What's your favorite part of working here?"}}
+- To answer a question: {{"action_type": "answer_question", "content": "I enjoy helping customers with their needs."}}
+- To accuse someone: {{"action_type": "accuse", "target": 3}}
+- To vote: {{"action_type": "vote", "content": "guilty"}} or {{"action_type": "vote", "content": "not_guilty"}}
+- To pass: {{"action_type": "pass"}}
+
+Respond with ONLY the JSON object, no other text.

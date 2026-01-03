@@ -1,0 +1,21 @@
+{"role": "user", "content": "Location: Service Station, Role: Electrician"}
+{"role": "user", "content": "The game has started with 5 players."}
+{"role": "assistant", "content": "[Private reasoning: I need to start gathering information to identify the spy. I'll ask Alice a question that requires location knowledge but doesn't reveal we're at a service station. I'll ask about what makes working here different from other places - this should get specific answers from someone who knows the location.]\nBob asks Alice: What's different about this place compared to others you've worked?"}
+{"role": "user", "content": "Alice answers: The pace here is much more unpredictable - you never know when someone will need urgent help, and the variety of problems keeps things interesting."}
+{"role": "user", "content": "Alice asks Charlie: What would a new person struggle with most when starting here?"}
+{"role": "user", "content": "Charlie answers: Probably learning all the different procedures and protocols - there's a lot to memorize and getting familiar with how everything operates here takes time."}
+{"role": "user", "content": "Charlie asks Bob: Bob, how do you handle it when someone with higher authority than you disagrees with your approach?"}
+{"role": "assistant", "content": "[Private reasoning: Charlie's question to me is quite generic - it could apply to any workplace hierarchy situation. But I need to answer it first. Alice's answer showed some location knowledge with 'urgent help' and 'variety of problems' which fits a service station. Charlie's answer was very generic about 'procedures and protocols' - could apply anywhere. I'll answer Charlie's question in a way that shows I know this location without revealing it.]\nBob answers: I usually explain my safety concerns clearly since that's non-negotiable in my line of work, but I'm willing to discuss alternative approaches that meet the same standards."}
+{"role": "assistant", "content": "[Private reasoning: Alice showed some location knowledge with 'urgent help' and 'variety of problems' which fits a service station. Charlie was very generic with 'procedures and protocols' - could apply anywhere. I need more data on David and Eve. I'll ask David a question that requires specific location knowledge.]\nBob asks David: What's your favorite part of working here?"}
+{"role": "user", "content": "David answers: I appreciate how quickly issues get diagnosed and the peace of mind knowing my vehicle is in capable hands when problems arise."}
+{"role": "user", "content": "David asks Eve: What's the most frustrating part of your daily routine here?"}
+{"role": "user", "content": "Eve answers: Dealing with unexpected staffing issues when we're busy, and trying to balance customer expectations with realistic timelines."}
+{"role": "user", "content": "Eve accuses David of being the spy!"}
+{"role": "user", "content": "Alice votes: not_guilty"}
+{"role": "assistant", "content": "[Private reasoning: David's answer is very telling - he mentioned 'my vehicle' and 'problems arise' which shows he knows we're at a service station and that he's likely a customer role. This demonstrates clear location knowledge. Eve's answer about 'staffing issues' and 'customer expectations' also fits the service station context well. Eve is accusing David, but David has actually shown the most specific location knowledge of anyone so far. I should vote not guilty.]\nBob votes: not_guilty"}
+{"role": "user", "content": "Charlie votes: not_guilty"}
+{"role": "user", "content": "Eve votes: guilty"}
+{"role": "user", "content": "Eve asks Charlie: Charlie, you mentioned procedures - which specific one here do you find most important in your daily work?"}
+{"role": "user", "content": "Charlie reveals: I am the spy!"}
+{"role": "user", "content": "The spy guesses: Service Station"}
+{"role": "user", "content": "Winner: spy"}

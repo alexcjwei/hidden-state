@@ -1,0 +1,15 @@
+{"role": "user", "content": "Location: Embassy, Role: Diplomat"}
+{"role": "user", "content": "The game has started with 5 players."}
+{"role": "user", "content": "David asks Alice: What's the most important part of your daily routine here?"}
+{"role": "user", "content": "Alice answers: Making sure I follow all the protocols and stay focused on my responsibilities."}
+{"role": "user", "content": "Alice asks Bob: Bob, how do you handle it when someone higher up gives you conflicting instructions?"}
+{"role": "user", "content": "Bob answers: I try to stay patient and ask for clarification, since my situation depends on these decisions working out properly."}
+{"role": "user", "content": "Bob asks Charlie: Charlie, what's the biggest challenge you face when dealing with people from different backgrounds?"}
+{"role": "user", "content": "Charlie answers: The language barriers can be tricky, and understanding different cultural expectations for formal communications really keeps me on my toes."}
+{"role": "user", "content": "Charlie asks Eve: Eve, what's the trickiest part about coordinating when people have such different schedules across time zones?"}
+{"role": "assistant", "content": "[Private reasoning: Charlie's question specifically mentions time zones, which strongly suggests they know this is an Embassy where international coordination happens. This is insider knowledge. I need to answer in a way that shows I understand the Embassy context without being too specific. I'll reference the coordination challenges that are specific to diplomatic work.]\nEve answers: The early morning calls are exhausting, and you have to be extra careful about timing sensitive discussions when counterparts are dealing with their own internal pressures."}
+{"role": "assistant", "content": "[Private reasoning: Let me analyze what I know so far: Alice gave a very generic answer about protocols that could apply anywhere. Bob's answer about conflicting instructions was vague and workplace-generic. Charlie showed clear location knowledge by asking about time zones (embassy-specific) and mentioning cultural expectations in formal communications. David asked a good question but I need to see how he answers. Alice and Bob are both suspicious - their answers could apply to any workplace. I'll target Alice with a specific question that requires embassy knowledge.]\nEve asks Alice: Alice, what's the most delicate situation you've had to navigate when representing interests that conflict with local customs?"}
+{"role": "user", "content": "Alice answers: You have to be very diplomatic and find common ground while still maintaining your core objectives, which requires a lot of careful negotiation."}
+{"role": "user", "content": "Alice reveals: I am the spy!"}
+{"role": "user", "content": "The spy guesses: Embassy"}
+{"role": "user", "content": "Winner: spy"}

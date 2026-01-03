@@ -22,7 +22,7 @@ def parse_args(args: Optional[list] = None) -> argparse.Namespace:
     )
 
     parser.add_argument(
-        "--num_players",
+        "--num-players",
         type=int,
         default=5,
         help="Number of players in the game (default: 5)",
@@ -36,7 +36,7 @@ def parse_args(args: Optional[list] = None) -> argparse.Namespace:
     )
 
     parser.add_argument(
-        "--spy_position",
+        "--spy-position",
         type=int,
         default=None,
         help="Player position of the spy (0-indexed, default: random)",
@@ -62,7 +62,7 @@ def run_game(
     num_players: int,
     location: Optional[str],
     spy_position: Optional[int],
-    output_path: str,
+    output_dir: str,
     spy_agent=None,
     non_spy_agent=None,
     debug: bool = False,
@@ -73,16 +73,24 @@ def run_game(
         num_players: Number of players in the game.
         location: Location name (None for random).
         spy_position: Spy player index (None for random).
-        output_path: Path to output JSONL file.
+        output_dir: Directory for output files (game.jsonl and transcripts).
         spy_agent: Optional spy agent (uses SpyAgent if None).
         non_spy_agent: Optional non-spy agent (uses NonSpyAgent if None).
         debug: If True, print LLM input/output messages to stdout.
     """
+    import os
+
     # Create agents if not provided
     if spy_agent is None:
         spy_agent = SpyAgent(debug=debug)
     if non_spy_agent is None:
         non_spy_agent = NonSpyAgent(debug=debug)
+
+    # Ensure output directory exists
+    os.makedirs(output_dir, exist_ok=True)
+
+    # Construct output file path
+    output_path = os.path.join(output_dir, "game.jsonl")
 
     # Clear output file before starting (streaming will append)
     with open(output_path, "w") as f:
@@ -93,7 +101,7 @@ def run_game(
         num_players=num_players,
         location=location,
         spy_position=spy_position,
-        output_file=output_path,
+        output_dir=output_dir,
     )
 
     game.run(spy_agent=spy_agent, non_spy_agent=non_spy_agent)
@@ -107,7 +115,7 @@ def main() -> None:
         num_players=args.num_players,
         location=args.location,
         spy_position=args.spy_position,
-        output_path=args.output,
+        output_dir=args.output_dir,
         debug=args.debug,
     )
 

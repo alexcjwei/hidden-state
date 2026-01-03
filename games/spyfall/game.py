@@ -1,6 +1,7 @@
 """Spyfall game engine."""
 
 import json
+import os
 import random
 import time
 from dataclasses import asdict
@@ -29,7 +30,7 @@ class SpyfallGame:
         location: Optional[str] = None,
         spy_position: Optional[int] = None,
         round_duration: int = 480,
-        output_file: Optional[str] = None,
+        output_dir: Optional[str] = None,
     ):
         """Initialize a new Spyfall game.
 
@@ -38,13 +39,14 @@ class SpyfallGame:
             location: Location name, or None for random.
             spy_position: Player index for spy, or None for random.
             round_duration: Round duration in seconds (default 480 = 8 minutes).
-            output_file: Path to JSONL file for streaming output (optional).
+            output_dir: Directory for output files (game.jsonl and transcripts).
         """
         self.num_players = num_players
         self._location_name = location
         self._spy_position = spy_position
         self.round_duration = round_duration
-        self.output_file = output_file
+        self.output_dir = output_dir
+        self.output_file = os.path.join(output_dir, "game.jsonl") if output_dir else None
 
         self.players: list[Player] = []
         self.location: Optional[Location] = None
@@ -235,15 +237,49 @@ class SpyfallGame:
             # Determine the role based on event type and actor
             if event.event_type == "action" and event.actor == player_id:
                 role = "assistant"
+                # For assistant messages, prepend private reasoning if it exists
+                content = event.content
+                if event.private_reasoning:
+                    content = f"[Private reasoning: {event.private_reasoning}]\n{content}"
             else:
                 role = "user"
+                content = event.content
 
             messages.append({
                 "role": role,
-                "content": event.content,
+                "content": content,
             })
 
         return messages
+
+    def write_transcripts(self) -> None:
+        """Write transcript files for spy and each non-spy player.
+
+        Transcripts are written in JSONL format with one message per line.
+        Each message has 'role' and 'content' fields in LLM format.
+
+        Output files:
+        - {output_dir}/spy_transcript.jsonl - spy's view of the game
+        - {output_dir}/non_spy_transcript_{player_id}.jsonl - each non-spy's view
+        """
+        if not self.output_dir:
+            return
+
+        for player in self.players:
+            messages = self.build_messages(player.id)
+
+            # Determine output filename
+            if player.is_spy:
+                filename = "spy_transcript.jsonl"
+            else:
+                filename = f"non_spy_transcript_{player.id}.jsonl"
+
+            filepath = os.path.join(self.output_dir, filename)
+
+            # Write messages to file
+            with open(filepath, "w") as f:
+                for message in messages:
+                    f.write(json.dumps(message) + "\n")
 
     def validate_action(self, player_id: int, action: Action) -> ValidationResult:
         """Validate if a player can perform the given action.
@@ -473,6 +509,7 @@ class SpyfallGame:
             content=f"{asker_name} asks {target_name}: {action.content}",
             visibility=[],
             timestamp=timestamp,
+            private_reasoning=action.private_reasoning,
         )
         self._add_event(event)
 
@@ -490,6 +527,7 @@ class SpyfallGame:
             content=f"{player_name} answers: {action.content}",
             visibility=[],
             timestamp=timestamp,
+            private_reasoning=action.private_reasoning,
         )
         self._add_event(event)
 
@@ -514,6 +552,7 @@ class SpyfallGame:
             content=f"{accuser_name} accuses {accused_name} of being the spy!",
             visibility=[],
             timestamp=timestamp,
+            private_reasoning=action.private_reasoning,
         )
         self._add_event(event)
 
@@ -534,6 +573,7 @@ class SpyfallGame:
             content=f"{player_name} votes: {action.content}",
             visibility=[],
             timestamp=timestamp,
+            private_reasoning=action.private_reasoning,
         )
         self._add_event(event)
 
@@ -596,7 +636,21 @@ class SpyfallGame:
                         )
                         self._add_event(round_end_event)
                 else:
+                    # Returning to QUESTIONING after failed accusation
                     self.state = GameState.QUESTIONING
+
+                # Determine who should get the floor after failed vote
+                # If someone was waiting to answer (current_target set), they would
+                # have gotten the floor after answering - give it to them now
+                if self.current_target is not None:
+                    self.current_questioner = self.current_target
+                elif self.current_questioner == self.accused_player:
+                    # If current questioner was accused, pass to next player
+                    self.current_questioner = (self.accused_player + 1) % len(self.players)
+                # else: preserve current_questioner (they still have the floor)
+
+                # Clear current_target (question is abandoned)
+                self.current_target = None
             self.accused_player = None
             self.accuser_for_current_vote = None
             self.votes = {}
@@ -614,6 +668,7 @@ class SpyfallGame:
                 content=f"{player_name} reveals: I am the spy!",
                 visibility=[],
                 timestamp=timestamp,
+                private_reasoning=action.private_reasoning,
             )
             self._add_event(reveal_event)
             timestamp += 0.001  # Offset for ordering
@@ -628,6 +683,7 @@ class SpyfallGame:
             content=f"The spy guesses: {action.content}",
             visibility=[],
             timestamp=timestamp,
+            private_reasoning=action.private_reasoning,
         )
         self._add_event(event)
 
@@ -660,6 +716,7 @@ class SpyfallGame:
             content=f"{player_name} passes.",
             visibility=[],
             timestamp=timestamp,
+            private_reasoning=action.private_reasoning,
         )
         self._add_event(event)
 
@@ -812,5 +869,8 @@ class SpyfallGame:
 
             # Apply the action
             self.apply_action(player_id, valid_action)
+
+        # Write transcripts after game completes
+        self.write_transcripts()
 
         return self.events

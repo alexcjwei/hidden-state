@@ -1,0 +1,21 @@
+{"role": "user", "content": "Location: Service Station, Role: Car Owner"}
+{"role": "user", "content": "The game has started with 5 players."}
+{"role": "user", "content": "Bob asks Alice: What's different about this place compared to others you've worked?"}
+{"role": "user", "content": "Alice answers: The pace here is much more unpredictable - you never know when someone will need urgent help, and the variety of problems keeps things interesting."}
+{"role": "user", "content": "Alice asks Charlie: What would a new person struggle with most when starting here?"}
+{"role": "user", "content": "Charlie answers: Probably learning all the different procedures and protocols - there's a lot to memorize and getting familiar with how everything operates here takes time."}
+{"role": "user", "content": "Charlie asks Bob: Bob, how do you handle it when someone with higher authority than you disagrees with your approach?"}
+{"role": "user", "content": "Bob answers: I usually explain my safety concerns clearly since that's non-negotiable in my line of work, but I'm willing to discuss alternative approaches that meet the same standards."}
+{"role": "user", "content": "Bob asks David: What's your favorite part of working here?"}
+{"role": "assistant", "content": "[Private reasoning: Bob is asking me what's my favorite part of working here. I'm a car owner at a service station, so I need to answer from that perspective while demonstrating location knowledge without revealing it's specifically a service station. I should focus on the experience of being a customer/car owner rather than an employee. I need to show insider knowledge while being vague enough that a spy couldn't deduce the location.]\nDavid answers: I appreciate how quickly issues get diagnosed and the peace of mind knowing my vehicle is in capable hands when problems arise."}
+{"role": "assistant", "content": "[Private reasoning: Looking at the answers so far: Alice gave a specific answer about unpredictable pace and urgent help (could be service station but also hospital/emergency services). Charlie was very generic about 'procedures and protocols' and 'how everything operates' - this could apply to ANY workplace. Bob mentioned safety concerns which shows some specificity. I haven't heard from Eve (Player 4) yet, so I should ask her a question that requires location knowledge to see if she's the spy.]\nDavid asks Eve: What's the most frustrating part of your daily routine here?"}
+{"role": "user", "content": "Eve answers: Dealing with unexpected staffing issues when we're busy, and trying to balance customer expectations with realistic timelines."}
+{"role": "user", "content": "Eve accuses David of being the spy!"}
+{"role": "user", "content": "Alice votes: not_guilty"}
+{"role": "user", "content": "Bob votes: not_guilty"}
+{"role": "user", "content": "Charlie votes: not_guilty"}
+{"role": "user", "content": "Eve votes: guilty"}
+{"role": "user", "content": "Eve asks Charlie: Charlie, you mentioned procedures - which specific one here do you find most important in your daily work?"}
+{"role": "user", "content": "Charlie reveals: I am the spy!"}
+{"role": "user", "content": "The spy guesses: Service Station"}
+{"role": "user", "content": "Winner: spy"}

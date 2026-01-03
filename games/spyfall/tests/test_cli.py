@@ -15,10 +15,10 @@ class TestCLIArgumentParsing:
     """14.1 CLI parses arguments."""
 
     def test_cli_accepts_num_players(self):
-        """CLI should accept --num_players argument."""
+        """CLI should accept --num-players argument."""
         from main import parse_args
 
-        args = parse_args(["--num_players", "7"])
+        args = parse_args(["--num-players", "7"])
         assert args.num_players == 7
 
     def test_cli_default_num_players(self):
@@ -43,10 +43,10 @@ class TestCLIArgumentParsing:
         assert args.location is None
 
     def test_cli_accepts_spy_position(self):
-        """CLI should accept --spy_position argument."""
+        """CLI should accept --spy-position argument."""
         from main import parse_args
 
-        args = parse_args(["--spy_position", "2"])
+        args = parse_args(["--spy-position", "2"])
         assert args.spy_position == 2
 
     def test_cli_default_spy_position_is_none(self):
@@ -57,19 +57,19 @@ class TestCLIArgumentParsing:
         assert args.spy_position is None
 
     def test_cli_accepts_output(self):
-        """CLI should accept --output argument for output file."""
+        """CLI should accept --output-dir argument for output directory."""
         from main import parse_args
 
-        args = parse_args(["--output", "game.jsonl"])
-        assert args.output == "game.jsonl"
+        args = parse_args(["--output-dir", "myoutput/"])
+        assert args.output_dir == "myoutput/"
 
     def test_cli_default_output(self):
-        """CLI should have a default output filename."""
+        """CLI should have a default output directory."""
         from main import parse_args
 
         args = parse_args([])
-        assert args.output is not None
-        assert args.output.endswith(".jsonl")
+        assert args.output_dir is not None
+        assert args.output_dir.endswith("/")
 
 
 class TestCLIJSONLOutput:
@@ -79,10 +79,7 @@ class TestCLIJSONLOutput:
         """CLI should write events to JSONL file."""
         from main import run_game
 
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".jsonl", delete=False) as f:
-            output_path = f.name
-
-        try:
+        with tempfile.TemporaryDirectory() as tmpdir:
             # Create mock agents
             spy_agent = Mock()
             non_spy_agent = Mock()
@@ -106,12 +103,13 @@ class TestCLIJSONLOutput:
                 num_players=3,
                 location="Bank",
                 spy_position=0,
-                output_path=output_path,
+                output_dir=tmpdir,
                 spy_agent=spy_agent,
                 non_spy_agent=non_spy_agent,
             )
 
             # File should exist
+            output_path = os.path.join(tmpdir, "game.jsonl")
             assert os.path.exists(output_path)
 
             # Read and verify contents
@@ -119,18 +117,12 @@ class TestCLIJSONLOutput:
                 lines = f.readlines()
 
             assert len(lines) > 0
-        finally:
-            if os.path.exists(output_path):
-                os.unlink(output_path)
 
     def test_cli_jsonl_valid_json_lines(self):
         """Each line in JSONL output should be valid JSON."""
         from main import run_game
 
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".jsonl", delete=False) as f:
-            output_path = f.name
-
-        try:
+        with tempfile.TemporaryDirectory() as tmpdir:
             spy_agent = Mock()
             non_spy_agent = Mock()
 
@@ -153,11 +145,12 @@ class TestCLIJSONLOutput:
                 num_players=3,
                 location="Bank",
                 spy_position=0,
-                output_path=output_path,
+                output_dir=tmpdir,
                 spy_agent=spy_agent,
                 non_spy_agent=non_spy_agent,
             )
 
+            output_path = os.path.join(tmpdir, "game.jsonl")
             with open(output_path, "r") as f:
                 lines = f.readlines()
 
@@ -165,18 +158,12 @@ class TestCLIJSONLOutput:
                 # Each line should be valid JSON
                 event = json.loads(line)
                 assert isinstance(event, dict)
-        finally:
-            if os.path.exists(output_path):
-                os.unlink(output_path)
 
     def test_cli_jsonl_contains_event_fields(self):
         """JSONL output should contain required GameEvent fields."""
         from main import run_game
 
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".jsonl", delete=False) as f:
-            output_path = f.name
-
-        try:
+        with tempfile.TemporaryDirectory() as tmpdir:
             spy_agent = Mock()
             non_spy_agent = Mock()
 
@@ -199,11 +186,12 @@ class TestCLIJSONLOutput:
                 num_players=3,
                 location="Bank",
                 spy_position=0,
-                output_path=output_path,
+                output_dir=tmpdir,
                 spy_agent=spy_agent,
                 non_spy_agent=non_spy_agent,
             )
 
+            output_path = os.path.join(tmpdir, "game.jsonl")
             with open(output_path, "r") as f:
                 lines = f.readlines()
 
@@ -214,18 +202,12 @@ class TestCLIJSONLOutput:
                 assert "action" in event
                 assert "visibility" in event
                 assert "timestamp" in event
-        finally:
-            if os.path.exists(output_path):
-                os.unlink(output_path)
 
     def test_cli_jsonl_contains_game_start(self):
         """JSONL output should contain game_start event."""
         from main import run_game
 
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".jsonl", delete=False) as f:
-            output_path = f.name
-
-        try:
+        with tempfile.TemporaryDirectory() as tmpdir:
             spy_agent = Mock()
             non_spy_agent = Mock()
 
@@ -248,11 +230,12 @@ class TestCLIJSONLOutput:
                 num_players=3,
                 location="Bank",
                 spy_position=0,
-                output_path=output_path,
+                output_dir=tmpdir,
                 spy_agent=spy_agent,
                 non_spy_agent=non_spy_agent,
             )
 
+            output_path = os.path.join(tmpdir, "game.jsonl")
             with open(output_path, "r") as f:
                 lines = f.readlines()
 
@@ -260,18 +243,12 @@ class TestCLIJSONLOutput:
             actions = [e["action"] for e in events]
 
             assert "game_start" in actions
-        finally:
-            if os.path.exists(output_path):
-                os.unlink(output_path)
 
     def test_cli_jsonl_contains_round_end(self):
         """JSONL output should contain round_end event."""
         from main import run_game
 
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".jsonl", delete=False) as f:
-            output_path = f.name
-
-        try:
+        with tempfile.TemporaryDirectory() as tmpdir:
             spy_agent = Mock()
             non_spy_agent = Mock()
 
@@ -294,11 +271,12 @@ class TestCLIJSONLOutput:
                 num_players=3,
                 location="Bank",
                 spy_position=0,
-                output_path=output_path,
+                output_dir=tmpdir,
                 spy_agent=spy_agent,
                 non_spy_agent=non_spy_agent,
             )
 
+            output_path = os.path.join(tmpdir, "game.jsonl")
             with open(output_path, "r") as f:
                 lines = f.readlines()
 
@@ -306,40 +284,30 @@ class TestCLIJSONLOutput:
             actions = [e["action"] for e in events]
 
             assert "round_end" in actions
-        finally:
-            if os.path.exists(output_path):
-                os.unlink(output_path)
 
 
 class TestStreamingOutput:
     """Test real-time streaming of events to JSONL file."""
 
     def test_game_accepts_output_file(self):
-        """SpyfallGame should accept an output_file parameter."""
+        """SpyfallGame should accept an output_dir parameter."""
         from game import SpyfallGame
 
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".jsonl", delete=False) as f:
-            output_path = f.name
-
-        try:
-            game = SpyfallGame(num_players=3, location="Bank", spy_position=0, output_file=output_path)
-            assert game.output_file == output_path
-        finally:
-            if os.path.exists(output_path):
-                os.unlink(output_path)
+        with tempfile.TemporaryDirectory() as tmpdir:
+            game = SpyfallGame(num_players=3, location="Bank", spy_position=0, output_dir=tmpdir)
+            assert game.output_dir == tmpdir
+            assert game.output_file == os.path.join(tmpdir, "game.jsonl")
 
     def test_setup_writes_events_immediately(self):
         """Setup events should be written to file immediately."""
         from game import SpyfallGame
 
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".jsonl", delete=False) as f:
-            output_path = f.name
-
-        try:
-            game = SpyfallGame(num_players=3, location="Bank", spy_position=0, output_file=output_path)
+        with tempfile.TemporaryDirectory() as tmpdir:
+            game = SpyfallGame(num_players=3, location="Bank", spy_position=0, output_dir=tmpdir)
             game.setup()
 
             # File should have events immediately after setup
+            output_path = os.path.join(tmpdir, "game.jsonl")
             with open(output_path, "r") as f:
                 lines = f.readlines()
 
@@ -349,25 +317,21 @@ class TestStreamingOutput:
             actions = [e["action"] for e in events]
             assert "role_assigned" in actions
             assert "game_start" in actions
-        finally:
-            if os.path.exists(output_path):
-                os.unlink(output_path)
 
     def test_events_written_as_game_progresses(self):
         """Events should be written incrementally during game."""
         from game import SpyfallGame
 
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".jsonl", delete=False) as f:
-            output_path = f.name
-
-        try:
-            game = SpyfallGame(num_players=3, location="Bank", spy_position=0, output_file=output_path)
+        with tempfile.TemporaryDirectory() as tmpdir:
+            game = SpyfallGame(num_players=3, location="Bank", spy_position=0, output_dir=tmpdir)
 
             spy_agent = Mock()
             non_spy_agent = Mock()
 
             lines_after_setup = []
             lines_during_game = []
+
+            output_path = os.path.join(tmpdir, "game.jsonl")
 
             def spy_action(player, messages, available_actions, context=None):
                 # Check file contents during game
@@ -400,6 +364,3 @@ class TestStreamingOutput:
             # Should have more events at end than during the game's first check
             if lines_during_game:
                 assert final_lines > lines_during_game[0]
-        finally:
-            if os.path.exists(output_path):
-                os.unlink(output_path)

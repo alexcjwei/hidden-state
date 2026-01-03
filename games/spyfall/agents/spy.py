@@ -11,6 +11,7 @@ import anthropic
 from agents.base import SpyfallAgent
 from locations import LOCATIONS
 from models import Action, Player
+from prompts import load_prompt
 
 
 # Load environment variables from .env file
@@ -27,6 +28,8 @@ class SpyAgent(SpyfallAgent):
     - Track suspicion levels, guess location before getting caught
     - Can accuse others to deflect suspicion
     """
+
+    PROMPT_VERSION = 2
 
     def __init__(self, model: str = "claude-sonnet-4-20250514", debug: bool = False):
         """Initialize the spy agent.
@@ -58,33 +61,14 @@ class SpyAgent(SpyfallAgent):
             for p in all_players:
                 player_roster += f"- Player {p.id}: {p.name}\n"
 
-        return f"""You are playing Spyfall as the SPY. You do NOT know the location.
-
-Your goal: Figure out the location by listening to other players' questions and answers, OR survive until time runs out without being caught.
-
-STRATEGY:
-- Listen carefully to questions and answers to infer the location
-- Give vague but plausible answers that could fit multiple locations
-- Avoid being too specific (might reveal you don't know the location)
-- Avoid being too vague (makes you look suspicious)
-- You can accuse others to deflect suspicion from yourself
-- If you think you know the location, you can reveal yourself as spy and guess
-
-POSSIBLE LOCATIONS:
-{location_list}
-{player_roster}
-You are {player.name} (Player {player.id}).
-
-When responding, output ONLY a JSON object with your action. Examples:
-- To ask a question: {{"action_type": "ask_question", "target": 2, "content": "What's your favorite part of working here?"}}
-- To answer a question: {{"action_type": "answer_question", "content": "I enjoy the atmosphere."}}
-- To accuse someone: {{"action_type": "accuse", "target": 3}}
-- To vote: {{"action_type": "vote", "content": "guilty"}} or {{"action_type": "vote", "content": "not_guilty"}}
-- To reveal as spy and guess: {{"action_type": "spy_reveal"}}
-- To guess the location: {{"action_type": "spy_guess", "content": "Bank"}}
-- To pass: {{"action_type": "pass"}}
-
-Respond with ONLY the JSON object, no other text."""
+        return load_prompt(
+            agent_type="spy",
+            version=self.PROMPT_VERSION,
+            location_list=location_list,
+            player_roster=player_roster,
+            player_name=player.name,
+            player_id=player.id,
+        )
 
     def get_action(
         self,
@@ -212,4 +196,5 @@ Respond with ONLY the JSON object, no other text."""
             action_type=action_type,
             target=data.get("target"),
             content=data.get("content"),
+            private_reasoning=data.get("private_reasoning"),
         )
