@@ -105,6 +105,40 @@ Each version notes file should include:
 - Learn from version history - don't repeat failed approaches
 - Consider how changes might interact with game dynamics
 
+## Generalization Principle
+
+**CRITICAL: Make improvements that generalize across all games, not just the specific game reviewed.**
+
+When analyzing feedback from a specific game, extract the **underlying principle** rather than the surface-level fix:
+
+### Bad (Too Specific)
+- "DO NOT accuse teammates just because they sound like a customer"
+- "Avoid saying 'vehicle' at Service Station"
+- "Don't mention 'time zones' at Embassy"
+
+### Good (Generalizable)
+- "Consider that non-spy roles include customers/visitors, not just employees. Evaluate whether an answer fits ANY role at the location before accusing."
+- "Never use words that directly name or strongly imply one specific location type"
+- "Questions should be answerable by someone at MANY locations, not just this one"
+
+### How to Generalize
+
+1. **Identify the failure mode**: What category of mistake was made?
+2. **Find the root cause**: Why did the agent make this mistake?
+3. **Write a principle**: What general rule would prevent this AND similar mistakes?
+4. **Test mentally**: Would this guidance help at OTHER locations/situations?
+
+### Examples of Generalization
+
+| Specific Failure | Root Cause | General Principle |
+|-----------------|------------|-------------------|
+| Said "vehicle" at Service Station | Used location-specific vocabulary | "If a word only appears at one location type, never say it" |
+| Accused Car Owner for sounding like customer | Didn't consider non-employee roles | "Some roles are visitors/customers - evaluate if answer fits any valid role" |
+| Asked about "time zones" at Embassy | Question revealed international setting | "Questions should apply to 5+ possible locations" |
+| Guessed "Military Base" instead of "WWII Squad" | Didn't distinguish similar locations | "Maintain multiple candidates and use clues to eliminate" |
+
+The prompt should teach **how to think**, not **what to do in specific situations**.
+
 ## Output
 
 After making changes, provide a summary:

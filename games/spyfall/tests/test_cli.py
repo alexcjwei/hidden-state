@@ -11,6 +11,37 @@ import pytest
 from models import Action, GameEvent
 
 
+def create_mock_agents():
+    """Create mock agents with get_system_prompt and get_action methods."""
+    spy_agent = Mock()
+    non_spy_agent = Mock()
+
+    def agent_action(player, messages, available_actions, context=None):
+        if "spy_reveal" in available_actions:
+            return Action(action_type="spy_reveal")
+        if "spy_guess" in available_actions:
+            return Action(action_type="spy_guess", content="Bank")
+        if "ask_question" in available_actions:
+            target = 0 if player.id != 0 else 1
+            return Action(action_type="ask_question", target=target, content="Question?")
+        if "answer_question" in available_actions:
+            return Action(action_type="answer_question", content="Answer.")
+        return Action(action_type="pass")
+
+    def spy_system_prompt(player, all_players=None):
+        return "You are playing Spyfall as the SPY. Your goal is to figure out the location."
+
+    def non_spy_system_prompt(player, all_players=None):
+        return f"You are playing Spyfall as a NON-SPY.\n\nLOCATION: {player.location}\nYOUR ROLE: {player.role}"
+
+    spy_agent.get_action.side_effect = agent_action
+    spy_agent.get_system_prompt.side_effect = spy_system_prompt
+    non_spy_agent.get_action.side_effect = agent_action
+    non_spy_agent.get_system_prompt.side_effect = non_spy_system_prompt
+
+    return spy_agent, non_spy_agent
+
+
 class TestCLIArgumentParsing:
     """14.1 CLI parses arguments."""
 
@@ -80,24 +111,7 @@ class TestCLIJSONLOutput:
         from main import run_game
 
         with tempfile.TemporaryDirectory() as tmpdir:
-            # Create mock agents
-            spy_agent = Mock()
-            non_spy_agent = Mock()
-
-            def agent_action(player, messages, available_actions, context=None):
-                if "spy_reveal" in available_actions:
-                    return Action(action_type="spy_reveal")
-                if "spy_guess" in available_actions:
-                    return Action(action_type="spy_guess", content="Bank")
-                if "ask_question" in available_actions:
-                    target = 0 if player.id != 0 else 1
-                    return Action(action_type="ask_question", target=target, content="Question?")
-                if "answer_question" in available_actions:
-                    return Action(action_type="answer_question", content="Answer.")
-                return Action(action_type="pass")
-
-            spy_agent.get_action.side_effect = agent_action
-            non_spy_agent.get_action.side_effect = agent_action
+            spy_agent, non_spy_agent = create_mock_agents()
 
             run_game(
                 num_players=3,
@@ -123,23 +137,7 @@ class TestCLIJSONLOutput:
         from main import run_game
 
         with tempfile.TemporaryDirectory() as tmpdir:
-            spy_agent = Mock()
-            non_spy_agent = Mock()
-
-            def agent_action(player, messages, available_actions, context=None):
-                if "spy_reveal" in available_actions:
-                    return Action(action_type="spy_reveal")
-                if "spy_guess" in available_actions:
-                    return Action(action_type="spy_guess", content="Bank")
-                if "ask_question" in available_actions:
-                    target = 0 if player.id != 0 else 1
-                    return Action(action_type="ask_question", target=target, content="Question?")
-                if "answer_question" in available_actions:
-                    return Action(action_type="answer_question", content="Answer.")
-                return Action(action_type="pass")
-
-            spy_agent.get_action.side_effect = agent_action
-            non_spy_agent.get_action.side_effect = agent_action
+            spy_agent, non_spy_agent = create_mock_agents()
 
             run_game(
                 num_players=3,
@@ -164,23 +162,7 @@ class TestCLIJSONLOutput:
         from main import run_game
 
         with tempfile.TemporaryDirectory() as tmpdir:
-            spy_agent = Mock()
-            non_spy_agent = Mock()
-
-            def agent_action(player, messages, available_actions, context=None):
-                if "spy_reveal" in available_actions:
-                    return Action(action_type="spy_reveal")
-                if "spy_guess" in available_actions:
-                    return Action(action_type="spy_guess", content="Bank")
-                if "ask_question" in available_actions:
-                    target = 0 if player.id != 0 else 1
-                    return Action(action_type="ask_question", target=target, content="Question?")
-                if "answer_question" in available_actions:
-                    return Action(action_type="answer_question", content="Answer.")
-                return Action(action_type="pass")
-
-            spy_agent.get_action.side_effect = agent_action
-            non_spy_agent.get_action.side_effect = agent_action
+            spy_agent, non_spy_agent = create_mock_agents()
 
             run_game(
                 num_players=3,
@@ -208,23 +190,7 @@ class TestCLIJSONLOutput:
         from main import run_game
 
         with tempfile.TemporaryDirectory() as tmpdir:
-            spy_agent = Mock()
-            non_spy_agent = Mock()
-
-            def agent_action(player, messages, available_actions, context=None):
-                if "spy_reveal" in available_actions:
-                    return Action(action_type="spy_reveal")
-                if "spy_guess" in available_actions:
-                    return Action(action_type="spy_guess", content="Bank")
-                if "ask_question" in available_actions:
-                    target = 0 if player.id != 0 else 1
-                    return Action(action_type="ask_question", target=target, content="Question?")
-                if "answer_question" in available_actions:
-                    return Action(action_type="answer_question", content="Answer.")
-                return Action(action_type="pass")
-
-            spy_agent.get_action.side_effect = agent_action
-            non_spy_agent.get_action.side_effect = agent_action
+            spy_agent, non_spy_agent = create_mock_agents()
 
             run_game(
                 num_players=3,
@@ -249,23 +215,7 @@ class TestCLIJSONLOutput:
         from main import run_game
 
         with tempfile.TemporaryDirectory() as tmpdir:
-            spy_agent = Mock()
-            non_spy_agent = Mock()
-
-            def agent_action(player, messages, available_actions, context=None):
-                if "spy_reveal" in available_actions:
-                    return Action(action_type="spy_reveal")
-                if "spy_guess" in available_actions:
-                    return Action(action_type="spy_guess", content="Bank")
-                if "ask_question" in available_actions:
-                    target = 0 if player.id != 0 else 1
-                    return Action(action_type="ask_question", target=target, content="Question?")
-                if "answer_question" in available_actions:
-                    return Action(action_type="answer_question", content="Answer.")
-                return Action(action_type="pass")
-
-            spy_agent.get_action.side_effect = agent_action
-            non_spy_agent.get_action.side_effect = agent_action
+            spy_agent, non_spy_agent = create_mock_agents()
 
             run_game(
                 num_players=3,
@@ -352,8 +302,16 @@ class TestStreamingOutput:
                     return Action(action_type="answer_question", content="Answer.")
                 return Action(action_type="pass")
 
+            def spy_system_prompt(player, all_players=None):
+                return "You are playing Spyfall as the SPY. Your goal is to figure out the location."
+
+            def non_spy_system_prompt(player, all_players=None):
+                return f"You are playing Spyfall as a NON-SPY.\n\nLOCATION: {player.location}\nYOUR ROLE: {player.role}"
+
             spy_agent.get_action.side_effect = spy_action
+            spy_agent.get_system_prompt.side_effect = spy_system_prompt
             non_spy_agent.get_action.side_effect = non_spy_action
+            non_spy_agent.get_system_prompt.side_effect = non_spy_system_prompt
 
             game.run(spy_agent=spy_agent, non_spy_agent=non_spy_agent)
 

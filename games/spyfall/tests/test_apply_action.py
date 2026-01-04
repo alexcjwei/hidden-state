@@ -60,15 +60,25 @@ class TestApplyActionCreatesEvents:
         action = Action(action_type="accuse", target=2)
         game.apply_action(0, action)
 
-        assert len(game.events) == initial_event_count + 1
-        event = game.events[-1]
+        # Accusation now creates 2 events: the accuse event and the accuser's automatic guilty vote
+        assert len(game.events) == initial_event_count + 2
+        accuse_event = game.events[-2]
+        vote_event = game.events[-1]
 
-        assert event.event_type == "action"
-        assert event.action == "accuse"
-        assert event.actor == 0
-        assert event.target == 2
-        assert "spy" in event.content.lower()
-        assert event.visibility == []
+        # Check accuse event
+        assert accuse_event.event_type == "action"
+        assert accuse_event.action == "accuse"
+        assert accuse_event.actor == 0
+        assert accuse_event.target == 2
+        assert "spy" in accuse_event.content.lower()
+        assert accuse_event.visibility == []
+
+        # Check automatic vote event
+        assert vote_event.event_type == "action"
+        assert vote_event.action == "vote"
+        assert vote_event.actor == 0
+        assert vote_event.target is None
+        assert "guilty" in vote_event.content.lower()
 
     def test_vote_creates_event(self):
         """vote should create a GameEvent with correct fields."""
@@ -260,7 +270,7 @@ class TestApplyActionUpdatesState:
         assert game.players[0].has_accused_this_round is True
 
     def test_accuse_clears_votes(self):
-        """accuse should clear the votes dict."""
+        """accuse should clear the votes dict and add accuser's automatic guilty vote."""
         game = SpyfallGame(num_players=5, location="Bank", spy_position=0)
         game.setup()
         game.votes = {0: "guilty", 1: "not_guilty"}  # Previous votes
@@ -268,7 +278,8 @@ class TestApplyActionUpdatesState:
         action = Action(action_type="accuse", target=2)
         game.apply_action(0, action)
 
-        assert game.votes == {}
+        # Previous votes should be cleared, but accuser's vote should be present
+        assert game.votes == {0: "guilty"}
 
     def test_vote_adds_to_votes_dict(self):
         """vote should add the player's vote to votes dict."""

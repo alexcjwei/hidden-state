@@ -29,7 +29,7 @@ class NonSpyAgent(SpyfallAgent):
     - Use role for authentic-sounding responses
     """
 
-    PROMPT_VERSION = 5
+    PROMPT_VERSION = 8
 
     def __init__(self, model: str = "claude-sonnet-4-20250514", debug: bool = False):
         """Initialize the non-spy agent.

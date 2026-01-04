@@ -10,6 +10,37 @@ import pytest
 from models import Action
 
 
+def create_mock_agents():
+    """Create mock agents with get_system_prompt and get_action methods."""
+    spy_agent = Mock()
+    non_spy_agent = Mock()
+
+    def agent_action(player, messages, available_actions, context=None):
+        if "spy_reveal" in available_actions:
+            return Action(action_type="spy_reveal")
+        if "spy_guess" in available_actions:
+            return Action(action_type="spy_guess", content="Bank")
+        if "ask_question" in available_actions:
+            target = 0 if player.id != 0 else 1
+            return Action(action_type="ask_question", target=target, content="Question?")
+        if "answer_question" in available_actions:
+            return Action(action_type="answer_question", content="Answer.")
+        return Action(action_type="pass")
+
+    def spy_system_prompt(player, all_players=None):
+        return "You are playing Spyfall as the SPY. Your goal is to figure out the location."
+
+    def non_spy_system_prompt(player, all_players=None):
+        return f"You are playing Spyfall as a NON-SPY.\n\nLOCATION: {player.location}\nYOUR ROLE: {player.role}"
+
+    spy_agent.get_action.side_effect = agent_action
+    spy_agent.get_system_prompt.side_effect = spy_system_prompt
+    non_spy_agent.get_action.side_effect = agent_action
+    non_spy_agent.get_system_prompt.side_effect = non_spy_system_prompt
+
+    return spy_agent, non_spy_agent
+
+
 class TestTranscriptOutputFiles:
     """Test that transcripts are written to correct files."""
 
@@ -18,23 +49,7 @@ class TestTranscriptOutputFiles:
         from main import run_game
 
         with tempfile.TemporaryDirectory() as tmpdir:
-            spy_agent = Mock()
-            non_spy_agent = Mock()
-
-            def agent_action(player, messages, available_actions, context=None):
-                if "spy_reveal" in available_actions:
-                    return Action(action_type="spy_reveal")
-                if "spy_guess" in available_actions:
-                    return Action(action_type="spy_guess", content="Bank")
-                if "ask_question" in available_actions:
-                    target = 0 if player.id != 0 else 1
-                    return Action(action_type="ask_question", target=target, content="Question?")
-                if "answer_question" in available_actions:
-                    return Action(action_type="answer_question", content="Answer.")
-                return Action(action_type="pass")
-
-            spy_agent.get_action.side_effect = agent_action
-            non_spy_agent.get_action.side_effect = agent_action
+            spy_agent, non_spy_agent = create_mock_agents()
 
             run_game(
                 num_players=3,
@@ -53,23 +68,7 @@ class TestTranscriptOutputFiles:
         from main import run_game
 
         with tempfile.TemporaryDirectory() as tmpdir:
-            spy_agent = Mock()
-            non_spy_agent = Mock()
-
-            def agent_action(player, messages, available_actions, context=None):
-                if "spy_reveal" in available_actions:
-                    return Action(action_type="spy_reveal")
-                if "spy_guess" in available_actions:
-                    return Action(action_type="spy_guess", content="Bank")
-                if "ask_question" in available_actions:
-                    target = 0 if player.id != 0 else 1
-                    return Action(action_type="ask_question", target=target, content="Question?")
-                if "answer_question" in available_actions:
-                    return Action(action_type="answer_question", content="Answer.")
-                return Action(action_type="pass")
-
-            spy_agent.get_action.side_effect = agent_action
-            non_spy_agent.get_action.side_effect = agent_action
+            spy_agent, non_spy_agent = create_mock_agents()
 
             run_game(
                 num_players=3,
@@ -92,23 +91,7 @@ class TestTranscriptOutputFiles:
         from main import run_game
 
         with tempfile.TemporaryDirectory() as tmpdir:
-            spy_agent = Mock()
-            non_spy_agent = Mock()
-
-            def agent_action(player, messages, available_actions, context=None):
-                if "spy_reveal" in available_actions:
-                    return Action(action_type="spy_reveal")
-                if "spy_guess" in available_actions:
-                    return Action(action_type="spy_guess", content="Bank")
-                if "ask_question" in available_actions:
-                    target = 0 if player.id != 0 else 1
-                    return Action(action_type="ask_question", target=target, content="Question?")
-                if "answer_question" in available_actions:
-                    return Action(action_type="answer_question", content="Answer.")
-                return Action(action_type="pass")
-
-            spy_agent.get_action.side_effect = agent_action
-            non_spy_agent.get_action.side_effect = agent_action
+            spy_agent, non_spy_agent = create_mock_agents()
 
             run_game(
                 num_players=3,
@@ -131,23 +114,7 @@ class TestTranscriptFormat:
         from main import run_game
 
         with tempfile.TemporaryDirectory() as tmpdir:
-            spy_agent = Mock()
-            non_spy_agent = Mock()
-
-            def agent_action(player, messages, available_actions, context=None):
-                if "spy_reveal" in available_actions:
-                    return Action(action_type="spy_reveal")
-                if "spy_guess" in available_actions:
-                    return Action(action_type="spy_guess", content="Bank")
-                if "ask_question" in available_actions:
-                    target = 0 if player.id != 0 else 1
-                    return Action(action_type="ask_question", target=target, content="Question?")
-                if "answer_question" in available_actions:
-                    return Action(action_type="answer_question", content="Answer.")
-                return Action(action_type="pass")
-
-            spy_agent.get_action.side_effect = agent_action
-            non_spy_agent.get_action.side_effect = agent_action
+            spy_agent, non_spy_agent = create_mock_agents()
 
             run_game(
                 num_players=3,
@@ -174,23 +141,7 @@ class TestTranscriptFormat:
         from main import run_game
 
         with tempfile.TemporaryDirectory() as tmpdir:
-            spy_agent = Mock()
-            non_spy_agent = Mock()
-
-            def agent_action(player, messages, available_actions, context=None):
-                if "spy_reveal" in available_actions:
-                    return Action(action_type="spy_reveal")
-                if "spy_guess" in available_actions:
-                    return Action(action_type="spy_guess", content="Bank")
-                if "ask_question" in available_actions:
-                    target = 0 if player.id != 0 else 1
-                    return Action(action_type="ask_question", target=target, content="Question?")
-                if "answer_question" in available_actions:
-                    return Action(action_type="answer_question", content="Answer.")
-                return Action(action_type="pass")
-
-            spy_agent.get_action.side_effect = agent_action
-            non_spy_agent.get_action.side_effect = agent_action
+            spy_agent, non_spy_agent = create_mock_agents()
 
             run_game(
                 num_players=3,
@@ -222,23 +173,7 @@ class TestTranscriptContent:
         from main import run_game
 
         with tempfile.TemporaryDirectory() as tmpdir:
-            spy_agent = Mock()
-            non_spy_agent = Mock()
-
-            def agent_action(player, messages, available_actions, context=None):
-                if "spy_reveal" in available_actions:
-                    return Action(action_type="spy_reveal")
-                if "spy_guess" in available_actions:
-                    return Action(action_type="spy_guess", content="Bank")
-                if "ask_question" in available_actions:
-                    target = 0 if player.id != 0 else 1
-                    return Action(action_type="ask_question", target=target, content="Question?")
-                if "answer_question" in available_actions:
-                    return Action(action_type="answer_question", content="Answer.")
-                return Action(action_type="pass")
-
-            spy_agent.get_action.side_effect = agent_action
-            non_spy_agent.get_action.side_effect = agent_action
+            spy_agent, non_spy_agent = create_mock_agents()
 
             run_game(
                 num_players=3,
@@ -266,23 +201,7 @@ class TestTranscriptContent:
         from main import run_game
 
         with tempfile.TemporaryDirectory() as tmpdir:
-            spy_agent = Mock()
-            non_spy_agent = Mock()
-
-            def agent_action(player, messages, available_actions, context=None):
-                if "spy_reveal" in available_actions:
-                    return Action(action_type="spy_reveal")
-                if "spy_guess" in available_actions:
-                    return Action(action_type="spy_guess", content="Bank")
-                if "ask_question" in available_actions:
-                    target = 0 if player.id != 0 else 1
-                    return Action(action_type="ask_question", target=target, content="Question?")
-                if "answer_question" in available_actions:
-                    return Action(action_type="answer_question", content="Answer.")
-                return Action(action_type="pass")
-
-            spy_agent.get_action.side_effect = agent_action
-            non_spy_agent.get_action.side_effect = agent_action
+            spy_agent, non_spy_agent = create_mock_agents()
 
             run_game(
                 num_players=3,
@@ -311,23 +230,7 @@ class TestTranscriptContent:
         from main import run_game
 
         with tempfile.TemporaryDirectory() as tmpdir:
-            spy_agent = Mock()
-            non_spy_agent = Mock()
-
-            def agent_action(player, messages, available_actions, context=None):
-                if "spy_reveal" in available_actions:
-                    return Action(action_type="spy_reveal")
-                if "spy_guess" in available_actions:
-                    return Action(action_type="spy_guess", content="Bank")
-                if "ask_question" in available_actions:
-                    target = 0 if player.id != 0 else 1
-                    return Action(action_type="ask_question", target=target, content="Question?")
-                if "answer_question" in available_actions:
-                    return Action(action_type="answer_question", content="Answer.")
-                return Action(action_type="pass")
-
-            spy_agent.get_action.side_effect = agent_action
-            non_spy_agent.get_action.side_effect = agent_action
+            spy_agent, non_spy_agent = create_mock_agents()
 
             run_game(
                 num_players=3,
@@ -355,23 +258,7 @@ class TestTranscriptContent:
         from main import run_game
 
         with tempfile.TemporaryDirectory() as tmpdir:
-            spy_agent = Mock()
-            non_spy_agent = Mock()
-
-            def agent_action(player, messages, available_actions, context=None):
-                if "spy_reveal" in available_actions:
-                    return Action(action_type="spy_reveal")
-                if "spy_guess" in available_actions:
-                    return Action(action_type="spy_guess", content="Bank")
-                if "ask_question" in available_actions:
-                    target = 0 if player.id != 0 else 1
-                    return Action(action_type="ask_question", target=target, content="Question?")
-                if "answer_question" in available_actions:
-                    return Action(action_type="answer_question", content="Answer.")
-                return Action(action_type="pass")
-
-            spy_agent.get_action.side_effect = agent_action
-            non_spy_agent.get_action.side_effect = agent_action
+            spy_agent, non_spy_agent = create_mock_agents()
 
             run_game(
                 num_players=3,
@@ -393,6 +280,56 @@ class TestTranscriptContent:
             # Check that game start is mentioned
             game_start_mentioned = any("game has started" in content.lower() for content in contents)
             assert game_start_mentioned
+
+    def test_transcript_starts_with_system_prompt(self):
+        """Transcript should start with system prompt as first user message."""
+        from main import run_game
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            spy_agent, non_spy_agent = create_mock_agents()
+
+            run_game(
+                num_players=3,
+                location="Bank",
+                spy_position=0,
+                output_dir=tmpdir,
+                spy_agent=spy_agent,
+                non_spy_agent=non_spy_agent,
+            )
+
+            # Test non-spy transcript
+            non_spy_1_path = os.path.join(tmpdir, "non_spy_transcript_1.jsonl")
+
+            with open(non_spy_1_path, "r") as f:
+                lines = f.readlines()
+
+            messages = [json.loads(line) for line in lines]
+
+            # First message should be system prompt with role="user"
+            assert len(messages) > 0, "Transcript should not be empty"
+            first_message = messages[0]
+
+            assert first_message["role"] == "user", "First message should have role='user'"
+            # System prompt should contain key instructions
+            assert "You are playing Spyfall" in first_message["content"], "First message should be system prompt"
+            assert "NON-SPY" in first_message["content"], "Non-spy prompt should identify role"
+            assert "LOCATION:" in first_message["content"], "System prompt should include location"
+            assert "YOUR ROLE:" in first_message["content"], "System prompt should include role"
+
+            # Test spy transcript
+            spy_transcript_path = os.path.join(tmpdir, "spy_transcript.jsonl")
+
+            with open(spy_transcript_path, "r") as f:
+                lines = f.readlines()
+
+            messages = [json.loads(line) for line in lines]
+
+            assert len(messages) > 0, "Spy transcript should not be empty"
+            first_message = messages[0]
+
+            assert first_message["role"] == "user", "First spy message should have role='user'"
+            assert "You are playing Spyfall" in first_message["content"], "First message should be system prompt"
+            assert "SPY" in first_message["content"], "Spy prompt should identify role"
 
 
 class TestTranscriptTiming:
@@ -424,28 +361,7 @@ class TestTranscriptTiming:
         from main import run_game
 
         with tempfile.TemporaryDirectory() as tmpdir:
-            spy_agent = Mock()
-            non_spy_agent = Mock()
-
-            def agent_action(player, messages, available_actions, context=None):
-                # Transcripts should not exist during game
-                spy_transcript_path = os.path.join(tmpdir, "spy_transcript.jsonl")
-                # Note: This might be tricky to test since we write at end
-                # Just verify they exist after run_game completes
-
-                if "spy_reveal" in available_actions:
-                    return Action(action_type="spy_reveal")
-                if "spy_guess" in available_actions:
-                    return Action(action_type="spy_guess", content="Bank")
-                if "ask_question" in available_actions:
-                    target = 0 if player.id != 0 else 1
-                    return Action(action_type="ask_question", target=target, content="Question?")
-                if "answer_question" in available_actions:
-                    return Action(action_type="answer_question", content="Answer.")
-                return Action(action_type="pass")
-
-            spy_agent.get_action.side_effect = agent_action
-            non_spy_agent.get_action.side_effect = agent_action
+            spy_agent, non_spy_agent = create_mock_agents()
 
             run_game(
                 num_players=3,

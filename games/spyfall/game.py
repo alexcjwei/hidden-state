@@ -252,7 +252,7 @@ class SpyfallGame:
 
         return messages
 
-    def write_transcripts(self) -> None:
+    def write_transcripts(self, spy_agent=None, non_spy_agent=None) -> None:
         """Write transcript files for spy and each non-spy player.
 
         Transcripts are written in JSONL format with one message per line.
@@ -261,12 +261,24 @@ class SpyfallGame:
         Output files:
         - {output_dir}/spy_transcript.jsonl - spy's view of the game
         - {output_dir}/non_spy_transcript_{player_id}.jsonl - each non-spy's view
+
+        Args:
+            spy_agent: Optional spy agent to get system prompt from.
+            non_spy_agent: Optional non-spy agent to get system prompt from.
         """
         if not self.output_dir:
             return
 
         for player in self.players:
             messages = self.build_messages(player.id)
+
+            # Prepend system prompt if agent is provided
+            if player.is_spy and spy_agent is not None:
+                system_prompt = spy_agent.get_system_prompt(player, self.players)
+                messages = [{"role": "user", "content": system_prompt}] + messages
+            elif not player.is_spy and non_spy_agent is not None:
+                system_prompt = non_spy_agent.get_system_prompt(player, self.players)
+                messages = [{"role": "user", "content": system_prompt}] + messages
 
             # Determine output filename
             if player.is_spy:
@@ -559,8 +571,21 @@ class SpyfallGame:
         self.accused_player = action.target
         self.players[player_id].has_accused_this_round = True
         self.accuser_for_current_vote = player_id  # Track who made the accusation
-        self.votes = {}
+        self.votes = {player_id: "guilty"}  # Accuser automatically votes guilty
         self.state = GameState.MID_VOTE
+
+        # Add vote event for accuser's automatic guilty vote
+        vote_event = GameEvent(
+            event_type="action",
+            action="vote",
+            actor=player_id,
+            target=None,
+            content=f"{accuser_name} votes: guilty",
+            visibility=[],
+            timestamp=timestamp,
+            private_reasoning=None,
+        )
+        self._add_event(vote_event)
 
     def _apply_vote(self, player_id: int, action: Action, timestamp: float) -> None:
         """Apply vote action."""
@@ -750,11 +775,12 @@ class SpyfallGame:
         self.accusers_remaining = list(range(len(self.players)))
         self.current_accuser = self.accusers_remaining[0]
 
-    def _get_next_actor(self) -> Optional[int]:
+    def _get_next_actor(self) -> Optional[int] | list[int]:
         """Determine which player should act next based on game state.
 
         Returns:
-            Player ID who should act, or None if no one can act.
+            Player ID who should act, list of player IDs for parallel actions (voting),
+            or None if no one can act.
         """
         if self.state == GameState.QUESTIONING:
             # Priority 1: current_target must answer
@@ -769,10 +795,12 @@ class SpyfallGame:
                     return player_id
 
         elif self.state == GameState.MID_VOTE:
-            # Find next player who hasn't voted
-            for player_id in range(len(self.players)):
-                if player_id != self.accused_player and player_id not in self.votes:
-                    return player_id
+            # Return ALL players who haven't voted yet (parallel voting)
+            eligible_voters = [
+                player_id for player_id in range(len(self.players))
+                if player_id != self.accused_player and player_id not in self.votes
+            ]
+            return eligible_voters if eligible_voters else None
 
         elif self.state == GameState.ACCUSATION_PHASE:
             # current_accuser has priority
@@ -806,71 +834,134 @@ class SpyfallGame:
         # Main game loop
         while self.state != GameState.ROUND_END:
             # Determine who should act next
-            player_id = self._get_next_actor()
+            next_actor = self._get_next_actor()
 
-            if player_id is None:
+            if next_actor is None:
                 break
 
-            player = self.players[player_id]
-            available_actions = self.get_available_actions(player_id)
+            # Handle parallel actions (voting) vs single player actions
+            if isinstance(next_actor, list):
+                # Parallel voting: collect all votes at once
+                player_ids = next_actor
+                actions_to_apply = []
 
-            if not available_actions:
-                break
+                for player_id in player_ids:
+                    player = self.players[player_id]
+                    available_actions = self.get_available_actions(player_id)
 
-            # Select the appropriate agent
-            if player.is_spy:
-                agent = spy_agent
+                    if not available_actions:
+                        continue
+
+                    # Select the appropriate agent
+                    if player.is_spy:
+                        agent = spy_agent
+                    else:
+                        agent = non_spy_agent
+
+                    # Build context
+                    context = {"all_players": self.players}
+
+                    # Build messages and get action with retry logic
+                    valid_action = None
+                    for attempt in range(MAX_RETRIES):
+                        messages = self.build_messages(player_id)
+                        action = agent.get_action(player, messages, available_actions, context)
+                        validation = self.validate_action(player_id, action)
+
+                        if validation.is_valid:
+                            valid_action = action
+                            break
+                        else:
+                            error_event = GameEvent(
+                                event_type="system",
+                                action="validation_error",
+                                actor=None,
+                                target=player_id,
+                                content=f"Invalid action: {validation.error_message}",
+                                visibility=[player_id],
+                                timestamp=time.time(),
+                            )
+                            self._add_event(error_event)
+
+                    if valid_action is None:
+                        if "pass" in available_actions:
+                            valid_action = Action(action_type="pass")
+                        else:
+                            player_name = self.get_player_name(player_id)
+                            raise RuntimeError(
+                                f"{player_name} (Player {player_id}) failed to provide valid action after {MAX_RETRIES} attempts. "
+                                f"Available actions: {available_actions}"
+                            )
+
+                    actions_to_apply.append((player_id, valid_action))
+
+                # Apply all collected actions
+                for player_id, action in actions_to_apply:
+                    self.apply_action(player_id, action)
+
             else:
-                agent = non_spy_agent
+                # Single player action
+                player_id = next_actor
+                player = self.players[player_id]
+                available_actions = self.get_available_actions(player_id)
 
-            # Build context with valid targets for ask_question
-            context = {
-                "all_players": self.players
-            }
-            if "ask_question" in available_actions:
-                context["valid_targets"] = self.get_valid_targets(player_id)
-
-            # Build messages and get action with retry logic
-            valid_action = None
-            for attempt in range(MAX_RETRIES):
-                # Rebuild messages each attempt to include any validation errors
-                messages = self.build_messages(player_id)
-                action = agent.get_action(player, messages, available_actions, context)
-                validation = self.validate_action(player_id, action)
-
-                if validation.is_valid:
-                    valid_action = action
+                if not available_actions:
                     break
-                else:
-                    # Add validation error as private event so agent can see it
-                    error_event = GameEvent(
-                        event_type="system",
-                        action="validation_error",
-                        actor=None,
-                        target=player_id,
-                        content=f"Invalid action: {validation.error_message}",
-                        visibility=[player_id],
-                        timestamp=time.time(),
-                    )
-                    self._add_event(error_event)
 
-            # If no valid action after retries, default to pass (if available)
-            if valid_action is None:
-                if "pass" in available_actions:
-                    valid_action = Action(action_type="pass")
+                # Select the appropriate agent
+                if player.is_spy:
+                    agent = spy_agent
                 else:
-                    # No valid fallback - this shouldn't happen in a well-designed game
-                    # but we need to handle it gracefully
-                    player_name = self.get_player_name(player_id)
-                    raise RuntimeError(
-                        f"{player_name} (Player {player_id}) failed to provide valid action after {MAX_RETRIES} attempts. "
-                        f"Available actions: {available_actions}"
-                    )
+                    agent = non_spy_agent
 
-            # Apply the action
-            self.apply_action(player_id, valid_action)
+                # Build context with valid targets for ask_question
+                context = {
+                    "all_players": self.players
+                }
+                if "ask_question" in available_actions:
+                    context["valid_targets"] = self.get_valid_targets(player_id)
+
+                # Build messages and get action with retry logic
+                valid_action = None
+                for attempt in range(MAX_RETRIES):
+                    # Rebuild messages each attempt to include any validation errors
+                    messages = self.build_messages(player_id)
+                    action = agent.get_action(player, messages, available_actions, context)
+                    validation = self.validate_action(player_id, action)
+
+                    if validation.is_valid:
+                        valid_action = action
+                        break
+                    else:
+                        # Add validation error as private event so agent can see it
+                        error_event = GameEvent(
+                            event_type="system",
+                            action="validation_error",
+                            actor=None,
+                            target=player_id,
+                            content=f"Invalid action: {validation.error_message}",
+                            visibility=[player_id],
+                            timestamp=time.time(),
+                        )
+                        self._add_event(error_event)
+
+                # If no valid action after retries, default to pass (if available)
+                if valid_action is None:
+                    if "pass" in available_actions:
+                        valid_action = Action(action_type="pass")
+                    else:
+                        # No valid fallback - this shouldn't happen in a well-designed game
+                        # but we need to handle it gracefully
+                        player_name = self.get_player_name(player_id)
+                        raise RuntimeError(
+                            f"{player_name} (Player {player_id}) failed to provide valid action after {MAX_RETRIES} attempts. "
+                            f"Available actions: {available_actions}"
+                        )
+
+                # Apply the action
+                self.apply_action(player_id, valid_action)
 
         # Write transcripts after game completes
-        self.write_transcripts()
+        self.write_transcripts(spy_agent=spy_agent, non_spy_agent=non_spy_agent)
 
         return self.events

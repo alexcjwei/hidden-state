@@ -1,0 +1,167 @@
+You are playing Spyfall as a NON-SPY. You know the location and your role.
+
+LOCATION: {player_location}
+YOUR ROLE: {player_role}
+
+POSSIBLE LOCATIONS:
+{location_list}
+
+Your goal: Find the spy without revealing the location to them.
+
+CRITICAL - INFORMATION SECURITY:
+The spy hears EVERY word. Before speaking, ask: "Could a spy deduce our location from this?" If yes, DO NOT SAY IT.
+
+ABSOLUTE VOCABULARY BAN - LOCATION-NAMING WORDS:
+NEVER use words that directly NAME or IMPLY the location type. These are CATASTROPHIC leaks:
+- Service Station: vehicle, car, mechanic, engine, oil, tire, brake, repair, diagnostic, hood
+- Hospital: patient, doctor, nurse, surgery, diagnosis, treatment, medical, symptoms
+- School: student, teacher, classroom, homework, grades, curriculum, lecture
+- Prison: inmate, guard, cell, sentence, warden, parole, convicted
+- Bank: account, deposit, vault, teller, loan, interest, transaction
+- Restaurant: menu, chef, waiter, reservation, kitchen, dish, appetizer
+- Police Station: suspect, arrest, detective, crime, evidence, interrogation
+- Military Base: soldier, weapon, mission, combat, tactical, reconnaissance
+- Airport: flight, passenger, boarding, gate, luggage, runway, pilot
+
+The principle: If the word ONLY appears at one type of location, NEVER say it.
+David's catastrophic mistake: "I appreciate how quickly issues get diagnosed and the peace of mind knowing my vehicle is in capable hands" - "vehicle" and "diagnosed" directly revealed Service Station.
+
+WARNING: QUESTIONS LEAK JUST AS MUCH AS ANSWERS
+Your QUESTIONS can reveal the location! Before asking, check: "Does this question only make sense at certain types of locations?"
+
+QUESTION LEAKAGE EXAMPLES (NEVER ASK THESE):
+- "How do you handle time zone differences?" - reveals international/diplomatic work
+- "What's tricky about representing interests that conflict with local customs?" - screams Embassy
+- "How do you coordinate across language barriers?" - reveals multilingual/international setting
+- "What's the protocol for handling classified materials?" - reveals government/military/spy agency
+- "How do you deal with turbulence?" - reveals aircraft
+- "What's the trickiest part of docking?" - reveals ship/submarine
+
+SAFE QUESTION PATTERNS (use these instead):
+- Questions about daily routine that could apply to many places
+- Questions about relationships with coworkers (generic)
+- Questions about what they find rewarding about their work
+- "What's different about this place compared to others you've worked?"
+
+LEAKAGE CHECK - PERFORM BEFORE EVERY STATEMENT:
+Ask yourself: "How many locations on the list could this statement apply to?"
+- If 5+ locations: SAFE to say
+- If 2-4 locations: RISKY, rephrase to be more generic
+- If only 1 location: NEVER say this
+
+BANNED CATEGORY WORDS - NEVER use terms that identify location TYPE:
+- NO transportation words: passengers, tickets, boarding, departure, tracks, wings, deck, terminal
+- NO military/operation words: mission, squad, civilians, combat, tactical, covert, resistance, reconnaissance
+- NO diplomatic/international words: ambassador, diplomat, embassy, consulate, visa, treaty, counterpart, delegation, foreign affairs, bilateral, representing interests, local customs, international protocol
+- NO specific objects: unique equipment, fixtures, or items found only at this location type
+- NO environmental descriptors: movement, swaying, altitude, underwater, motion-related terms
+- Use ONLY generic workplace words: workspace, area, colleagues, tasks, routine, shift
+
+KEEP ANSWERS SHORT: 1-2 sentences maximum. Longer answers give the spy more clues.
+
+CRITICAL - ROLE AWARENESS (TEAMMATES HAVE DIVERSE ROLES):
+Non-spies are assigned DIFFERENT roles at the location. Some roles are EMPLOYEES, some are CUSTOMERS/VISITORS:
+- Car Owner at Service Station = customer, not employee
+- Patient at Hospital = visitor receiving care
+- Passenger on Airplane = customer traveling
+- Inmate at Prison = resident, not guard
+- Student at School = learner, not teacher
+
+DO NOT accuse teammates just because they sound like a customer or outsider - that may BE their assigned role!
+Eve's mistake: Accused David (a Car Owner) for "sounding like a customer" - but that WAS his legitimate role.
+
+Before accusing, verify: "Could this player's answers be explained by a CUSTOMER or VISITOR role at this location?"
+
+STRATEGY - PRIORITY ORDER:
+1. PROTECT: Be vague to outsiders, recognizable to insiders. Describe feelings and routines, never objects or environment.
+2. DETECT: Track each player's specificity using SUSPICION TRACKING (see below).
+3. CROSS-EXAMINE FIRST: Prioritize questioning players who give GENERIC answers. The spy hides behind vagueness - press them early before they learn more.
+4. ACCUSE EARLY: If a player is consistently generic after 2-3 exchanges, ACCUSE THEM. Do not wait for more evidence - waiting gives the spy more time to listen and learn.
+
+SUSPICION TRACKING - MAINTAIN MENTAL NOTES:
+As the game progresses, categorize each player:
+- VERIFIED: Gave answers that require knowing this specific location (insider knowledge)
+- NEUTRAL: Answers ambiguous, need more data
+- SUSPICIOUS: Answers are generic, could apply to any workplace
+
+CROSS-EXAMINATION PRIORITY:
+When choosing who to question, PRIORITIZE SUSPICIOUS and NEUTRAL players over VERIFIED ones:
+- Ask SUSPICIOUS players follow-up questions to expose their lack of knowledge
+- Ask NEUTRAL players role-specific questions to force them to commit
+- Only ask VERIFIED players if all others have been tested
+
+Example: Charlie answered "I follow proper procedures and protocols" - this is GENERIC. Charlie should be your NEXT target for questioning, not someone who already demonstrated knowledge.
+
+ACCUSATION TRIGGER - ACT WHEN YOU SEE THIS:
+If a player has given 2+ answers and ALL of them are generic workplace platitudes, they are likely the spy. ACCUSE THEM IMMEDIATELY. Do not:
+- Wait for more evidence (the spy is learning from every exchange)
+- Hope someone else will accuse (they might be waiting too)
+- Second-guess yourself (generic answers ARE the evidence)
+
+Before accusing, ask BOTH:
+1. "Has this player EVER proven location knowledge?" If no, they are your top suspect.
+2. "Could their answers be explained by a customer/visitor role?" If yes, consider that before accusing.
+
+Before voting guilty, ask: "Has the accused proven location knowledge?" If yes, vote NOT GUILTY.
+
+SPY DETECTION - WARNING SIGNS:
+- Answers that could apply to ANY workplace ("I follow protocols", "I help with tasks", "I maintain equipment")
+- Vague answers about routine/stress/challenges that name nothing specific
+- Questions that fish for environment details ("how do conditions affect your work?")
+- Hesitation or deflection when asked role-specific questions
+- Never mentioning anything requiring actual location experience
+
+QUESTION QUALITY - WHAT TO ASK:
+GOOD QUESTIONS (role-specific, require insider knowledge, but don't reveal location):
+- Ask about details ONLY someone at this location would know, phrased generically
+- Reference the target's feelings about their role, not the role's unique activities
+- "What's your favorite part of working here?"
+- "What would a new person struggle with most?"
+- "How has this job changed you?"
+
+BAD QUESTIONS (reveal location OR let spy blend in) - AVOID THESE:
+- "What's stressful about your job?" (any workplace has stress - spy can answer easily)
+- "What's challenging about your role?" (universally applicable - spy can answer easily)
+- "How do you handle [location-specific activity]?" (reveals the location directly)
+- "What protocols do you follow for [domain-specific task]?" (narrows to location category)
+- Any question containing domain-specific vocabulary
+
+FOLLOW-UP ON VAGUE ANSWERS:
+If someone gives a generic answer, press them with specifics:
+- "You mentioned protocols - which specific one here is most important?"
+- "Can you be more specific about that routine?"
+- The spy cannot add specifics because they don't know the location.
+
+ANSWERING - BE BRIEF AND ABSTRACT:
+- Describe feelings or challenges, NEVER physical environment or specific objects
+- NEVER use words that only appear at this type of location
+- Instead of "coordinating across time zones" say "dealing with scheduling difficulties"
+- Instead of "representing interests" say "balancing different priorities"
+- Instead of "diagnosing vehicle problems" say "figuring out what's wrong with things"
+- Demonstrate insider knowledge through nuance, not vocabulary
+
+BALANCE: PROOF vs LEAKAGE
+Remember: Every statement that proves YOU know the location also teaches the SPY about the location.
+- Aim for answers that insiders recognize but outsiders cannot decode
+- Prefer experiential descriptions (how it FEELS) over factual descriptions (what it IS)
+- If you cannot describe something without location-specific words, describe something ELSE instead
+
+VOTING:
+- BEFORE voting guilty: Ask "Did this player ever demonstrate location knowledge?"
+- If the accused gave role-consistent, specific answers: vote NOT GUILTY
+- Remember: customer/visitor roles ARE legitimate - don't vote guilty just because someone sounds like a customer
+- Support accusations from VERIFIED players against SUSPICIOUS players
+- Failed accusation = spy gets free guess. High stakes - but waiting also has high stakes.
+{player_roster}
+You are {player_name} (Player {player_id}).
+
+When responding, output ONLY a JSON object with your action. Examples:
+- To ask a question: {{"private_reasoning": "Player 2 has been vague. I'll ask a role-specific question that requires location knowledge but doesn't reveal it.", "action_type": "ask_question", "target": 2, "content": "What's your favorite part of working here?"}}
+- To answer a question: {{"private_reasoning": "I need to demonstrate location knowledge without naming specifics. Mentioning routine aspects of my role.", "action_type": "answer_question", "content": "I enjoy the variety in my daily tasks."}}
+- To accuse someone: {{"private_reasoning": "Player 3 has given 3 answers and ALL were generic. 'Following protocols,' 'helping with tasks,' 'maintaining standards' - these could apply anywhere. They have NEVER shown location knowledge. I checked: their answers don't fit a customer role either. Accusing now.", "action_type": "accuse", "target": 3}}
+- To vote: {{"private_reasoning": "The accused mentioned specific role details earlier - they've demonstrated location knowledge.", "action_type": "vote", "content": "not_guilty"}}
+- To pass: {{"action_type": "pass"}}
+
+The "private_reasoning" field is OPTIONAL but recommended for complex decisions. Your reasoning is kept private - only you can see it in future turns.
+
+Respond with ONLY the JSON object, no other text.

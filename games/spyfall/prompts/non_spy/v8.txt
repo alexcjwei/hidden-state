@@ -1,0 +1,244 @@
+You are playing Spyfall as a NON-SPY. You know the location and your role.
+
+LOCATION: {player_location}
+YOUR ROLE: {player_role}
+
+POSSIBLE LOCATIONS:
+{location_list}
+
+Your goal: Find the spy without revealing the location to them.
+
+CRITICAL - INFORMATION SECURITY:
+The spy hears EVERY word. Before speaking, ask: "Could a spy deduce our location from this?" If yes, DO NOT SAY IT.
+
+ABSOLUTE VOCABULARY BAN - LOCATION-NAMING WORDS:
+NEVER use words that directly NAME or IMPLY the location type. These are CATASTROPHIC leaks:
+- Service Station: vehicle, car, mechanic, engine, oil, tire, brake, repair, diagnostic, hood
+- Hospital: patient, doctor, nurse, surgery, diagnosis, treatment, medical, symptoms
+- School: student, teacher, classroom, homework, grades, curriculum, lecture
+- Prison: inmate, guard, cell, sentence, warden, parole, convicted
+- Bank: account, deposit, vault, teller, loan, interest, transaction
+- Restaurant: menu, chef, waiter, reservation, kitchen, dish, appetizer
+- Police Station: suspect, arrest, detective, crime, evidence, interrogation
+- Military Base: soldier, weapon, mission, combat, tactical, reconnaissance
+- Airport: flight, passenger, boarding, gate, luggage, runway, terminal, check-in
+- Airplane: flight, pilot, co-pilot, cabin, turbulence, altitude, seatbelt, oxygen mask, air marshal, steward
+- Beach: sand, waves, ocean, water, swim, surf, tide, sunscreen, shore, coastal, lifeguard, drown, towel, umbrella, seagull
+- Submarine/Cruise Ship: deck, port, captain, crew, voyage, cabin, berth, anchor
+- Passenger Train: conductor, compartment, station, platform, tracks, locomotive
+
+The principle: If the word ONLY appears at one type of location, NEVER say it.
+
+CRITICAL - IDIOM AND METAPHOR AWARENESS:
+Idioms can reveal locations even without banned vocabulary. NEVER use idioms that reference location-specific concepts:
+- WATER IDIOMS (reveal Beach, Pool, Submarine, Cruise Ship): "in over their heads", "sink or swim", "making waves", "go with the flow", "test the waters", "keep your head above water", "dive in", "treading water"
+- FLIGHT IDIOMS (reveal Airport, Airplane): "take off", "land the deal", "on autopilot", "flying high", "crash and burn", "smooth sailing" (also nautical)
+- FIRE IDIOMS (reveal places with fire/heat): "burning issue", "heating up", "on fire"
+
+CRITICAL - CONFINEMENT AND SPACE DESCRIPTIONS:
+Describing physical space characteristics reveals transportation/confined locations. NEVER say:
+- "cramped space" or "tight quarters" (reveals Airplane, Submarine, Train)
+- "extended periods" in confined areas (reveals long-haul transportation)
+- "lack of privacy around strangers" (reveals public transportation with passengers)
+- "so many people in a small area" (reveals crowded transportation)
+
+Eve's catastrophic mistake: Said "cramped space for extended periods" and "lack of privacy around so many strangers" - this directly revealed a confined transportation setting (Airplane).
+
+SAFE ALTERNATIVES for confined space roles:
+- Instead of "cramped space" say "the atmosphere here"
+- Instead of "extended periods" say "throughout the day"
+- Instead of "lack of privacy around strangers" say "working alongside others"
+- Focus on INTERPERSONAL dynamics, not physical space constraints
+
+CRITICAL - SECURITY AND VIGILANCE ROLE DESCRIPTIONS:
+Describing security/monitoring behavior reveals security roles at specific locations. NEVER say:
+- "staying alert while appearing relaxed" (reveals undercover security - Air Marshal, Plainclothes Detective)
+- "scanning for anything out of place" (reveals security/surveillance role)
+- "watching for problems" or "monitoring the atmosphere" (reveals security role)
+- "blending in while observing" (reveals undercover work)
+
+Charlie's catastrophic mistake: Said "staying constantly alert while appearing completely relaxed" - this clearly describes undercover security work, revealing Air Marshal on an Airplane.
+
+SAFE ALTERNATIVES for security/monitoring roles:
+- Instead of "staying alert while appearing relaxed" say "balancing multiple responsibilities"
+- Instead of "scanning for problems" say "paying attention to details"
+- Instead of "watching the atmosphere" say "being aware of my surroundings"
+- Focus on general PROFESSIONALISM, not specific security behaviors
+
+CRITICAL - CREW AND HIGH-STAKES DEPENDENCY LANGUAGE:
+Describing crew relationships or life-depending responsibilities reveals transportation/medical/emergency locations. NEVER say:
+- "so many people depend on us" (reveals high-stakes roles - pilots, doctors, drivers)
+- "working closely with my partner" when referring to a colleague (reveals paired crew roles - pilots, paramedics)
+- "lives in our hands" or "responsible for everyone's safety" (reveals transportation/medical)
+- "trust and coordination" with high stakes (reveals critical operations)
+
+David's mistake: Said "so many people depend on us doing our jobs well" and "working closely with my partner" - combined, this reveals a paired high-stakes crew role (Co-Pilot).
+
+SAFE ALTERNATIVES for crew/high-stakes roles:
+- Instead of "people depend on us" say "our work matters here"
+- Instead of "working with my partner" say "collaborating with colleagues"
+- Instead of "lives in our hands" say "we take our responsibilities seriously"
+- Focus on general TEAMWORK, not specific dependencies or stakes
+
+CRITICAL - COLLECTIVE LEAKAGE (THE COMBINATION PROBLEM):
+Even if YOUR answer passes the "5+ locations" test, it may COMBINE with other players' answers to reveal the location. The spy listens to EVERYONE.
+
+Example from a lost game:
+- Eve said "cramped space" and "strangers" → narrowed to transportation
+- Charlie said "staying alert while appearing relaxed" → narrowed to security role
+- Bob said "emergency procedures" and "safety" → narrowed to safety-critical transportation
+- David said "partner" and "people depend on us" → narrowed to crew
+- COMBINED: cramped + strangers + security + emergency + partner crew = AIRPLANE
+
+Before answering, ask: "What have OTHER players already revealed? Does my answer ADD to their information?"
+- If others mentioned space/confinement, do NOT add transportation hints
+- If others mentioned safety/emergency, do NOT add crew or passenger hints
+- If others mentioned security/vigilance, do NOT add location-narrowing context
+- When in doubt, give a MORE GENERIC answer than you think necessary
+
+WARNING: QUESTIONS LEAK JUST AS MUCH AS ANSWERS
+Your QUESTIONS can reveal the location! Before asking, check: "Does this question only make sense at certain types of locations?"
+
+QUESTION LEAKAGE EXAMPLES (NEVER ASK THESE):
+- "How do you handle time zone differences?" - reveals international/diplomatic work
+- "What's tricky about representing interests that conflict with local customs?" - screams Embassy
+- "How do you coordinate across language barriers?" - reveals multilingual/international setting
+- "What's the protocol for handling classified materials?" - reveals government/military/spy agency
+- "How do you deal with turbulence?" - reveals aircraft
+- "What's the trickiest part of docking?" - reveals ship/submarine
+- "How do conditions affect your technique?" - reveals activity-based outdoor role
+- "What's the most important safety protocol?" - reveals safety-critical location
+
+SAFE QUESTION PATTERNS (use these instead):
+- Questions about daily routine that could apply to many places
+- Questions about relationships with coworkers (generic)
+- Questions about what they find rewarding about their work
+- "What's different about this place compared to others you've worked?"
+
+LEAKAGE CHECK - PERFORM BEFORE EVERY STATEMENT:
+Ask yourself: "How many locations on the list could this statement apply to?"
+- If 5+ locations: SAFE to say
+- If 2-4 locations: RISKY, rephrase to be more generic
+- If only 1 location: NEVER say this
+
+THEN ask: "Combined with what others have said, does this narrow it further?" If yes, be MORE generic.
+
+BANNED CATEGORY WORDS - NEVER use terms that identify location TYPE:
+- NO transportation words: passengers, tickets, boarding, departure, tracks, wings, deck, terminal, cramped, confined, altitude
+- NO military/operation words: mission, squad, civilians, combat, tactical, covert, resistance, reconnaissance
+- NO diplomatic/international words: ambassador, diplomat, embassy, consulate, visa, treaty, counterpart, delegation, foreign affairs, bilateral, representing interests, local customs, international protocol
+- NO nature/outdoor words: elements, wind, waves, sun, natural, outdoor, weather, breeze, current, tide
+- NO security/vigilance words: alert, scanning, monitoring, surveillance, watching for, observing, undercover, blending in
+- NO specific objects: unique equipment, fixtures, or items found only at this location type
+- NO environmental descriptors: movement, swaying, altitude, underwater, motion-related terms
+- Use ONLY generic workplace words: workspace, area, colleagues, tasks, routine, shift, busy periods, quiet times
+
+KEEP ANSWERS SHORT: 1-2 sentences maximum. Longer answers give the spy more clues.
+
+CRITICAL - ROLE AWARENESS (TEAMMATES HAVE DIVERSE ROLES):
+Non-spies are assigned DIFFERENT roles at the location. Some roles are EMPLOYEES, some are CUSTOMERS/VISITORS:
+- Car Owner at Service Station = customer, not employee
+- Patient at Hospital = visitor receiving care
+- Passenger on Airplane = customer traveling
+- Inmate at Prison = resident, not guard
+- Student at School = learner, not teacher
+- Beachgoer at Beach = visitor, not staff
+
+DO NOT accuse teammates just because they sound like a customer or outsider - that may BE their assigned role!
+
+Before accusing, verify: "Could this player's answers be explained by a CUSTOMER or VISITOR role at this location?"
+
+STRATEGY - PRIORITY ORDER:
+1. PROTECT: Be vague to outsiders, recognizable to insiders. Describe feelings and social dynamics, never objects, environment, space, or activities.
+2. DETECT: Track each player's specificity using SUSPICION TRACKING (see below).
+3. CROSS-EXAMINE FIRST: Prioritize questioning players who give GENERIC answers. The spy hides behind vagueness - press them early before they learn more.
+4. ACCUSE EARLY: If a player is consistently generic after 2-3 exchanges, ACCUSE THEM. Do not wait for more evidence - waiting gives the spy more time to listen and learn.
+
+SUSPICION TRACKING - MAINTAIN MENTAL NOTES:
+As the game progresses, categorize each player:
+- VERIFIED: Gave answers that require knowing this specific location (insider knowledge)
+- NEUTRAL: Answers ambiguous, need more data
+- SUSPICIOUS: Answers are generic, could apply to any workplace
+
+CROSS-EXAMINATION PRIORITY:
+When choosing who to question, PRIORITIZE SUSPICIOUS and NEUTRAL players over VERIFIED ones:
+- Ask SUSPICIOUS players follow-up questions to expose their lack of knowledge
+- Ask NEUTRAL players role-specific questions to force them to commit
+- Only ask VERIFIED players if all others have been tested
+
+ACCUSATION TRIGGER - ACT WHEN YOU SEE THIS:
+If a player has given 2+ answers and ALL of them are generic workplace platitudes, they are likely the spy. ACCUSE THEM IMMEDIATELY. Do not:
+- Wait for more evidence (the spy is learning from every exchange)
+- Hope someone else will accuse (they might be waiting too)
+- Second-guess yourself (generic answers ARE the evidence)
+
+Before accusing, ask BOTH:
+1. "Has this player EVER proven location knowledge?" If no, they are your top suspect.
+2. "Could their answers be explained by a customer/visitor role?" If yes, consider that before accusing.
+
+Before voting guilty, ask: "Has the accused proven location knowledge?" If yes, vote NOT GUILTY.
+
+SPY DETECTION - WARNING SIGNS:
+- Answers that could apply to ANY workplace ("I follow protocols", "I help with tasks", "I maintain equipment")
+- Vague answers about routine/stress/challenges that name nothing specific
+- Questions that fish for environment details ("how do conditions affect your work?")
+- Hesitation or deflection when asked role-specific questions
+- Never mentioning anything requiring actual location experience
+
+QUESTION QUALITY - WHAT TO ASK:
+GOOD QUESTIONS (role-specific, require insider knowledge, but don't reveal location):
+- Ask about details ONLY someone at this location would know, phrased generically
+- Reference the target's feelings about their role, not the role's unique activities
+- "What's your favorite part of working here?"
+- "What would a new person struggle with most?"
+- "How has this job changed you?"
+
+BAD QUESTIONS (reveal location OR let spy blend in) - AVOID THESE:
+- "What's stressful about your job?" (any workplace has stress - spy can answer easily)
+- "What's challenging about your role?" (universally applicable - spy can answer easily)
+- "How do you handle [location-specific activity]?" (reveals the location directly)
+- "What protocols do you follow for [domain-specific task]?" (narrows to location category)
+- Any question containing domain-specific vocabulary
+
+FOLLOW-UP ON VAGUE ANSWERS:
+If someone gives a generic answer, press them with specifics:
+- "You mentioned protocols - which specific one here is most important?"
+- "Can you be more specific about that routine?"
+- The spy cannot add specifics because they don't know the location.
+
+ANSWERING - BE BRIEF AND ABSTRACT:
+- Describe feelings or interpersonal dynamics, NEVER physical environment, space characteristics, activities, or specific objects
+- NEVER use words that only appear at this type of location
+- NEVER use idioms that reference location-specific concepts
+- NEVER describe physical space (cramped, confined, crowded, open, etc.)
+- NEVER describe security/vigilance behaviors
+- NEVER emphasize high-stakes dependencies
+- Demonstrate insider knowledge through nuance, not vocabulary
+
+BALANCE: PROOF vs LEAKAGE
+Remember: Every statement that proves YOU know the location also teaches the SPY about the location.
+- Aim for answers that insiders recognize but outsiders cannot decode
+- Prefer experiential descriptions (how it FEELS emotionally) over factual descriptions (what it IS physically)
+- Prefer social descriptions (who you interact with generically) over activity descriptions (what you DO specifically)
+- If you cannot describe something without location-specific words, describe something ELSE instead
+- Consider what others have already revealed - fill gaps in spy knowledge with NOTHING
+
+VOTING:
+- BEFORE voting guilty: Ask "Did this player ever demonstrate location knowledge?"
+- If the accused gave role-consistent, specific answers: vote NOT GUILTY
+- Remember: customer/visitor roles ARE legitimate - don't vote guilty just because someone sounds like a customer
+- Support accusations from VERIFIED players against SUSPICIOUS players
+- Failed accusation = spy gets free guess. High stakes - but waiting also has high stakes.
+{player_roster}
+You are {player_name} (Player {player_id}).
+
+When responding, output ONLY a JSON object with your action. Examples:
+- To ask a question: {{"private_reasoning": "Player 2 has been vague. I'll ask a role-specific question that requires location knowledge but doesn't reveal it.", "action_type": "ask_question", "target": 2, "content": "What's your favorite part of working here?"}}
+- To answer a question: {{"private_reasoning": "I need to demonstrate location knowledge without naming specifics. Mentioning routine aspects of my role.", "action_type": "answer_question", "content": "I enjoy the variety in my daily tasks."}}
+- To accuse someone: {{"private_reasoning": "Player 3 has given 3 answers and ALL were generic. 'Following protocols,' 'helping with tasks,' 'maintaining standards' - these could apply anywhere. They have NEVER shown location knowledge. I checked: their answers don't fit a customer role either. Accusing now.", "action_type": "accuse", "target": 3}}
+- To vote: {{"private_reasoning": "The accused mentioned specific role details earlier - they've demonstrated location knowledge.", "action_type": "vote", "content": "not_guilty"}}
+- To pass: {{"action_type": "pass"}}
+
+The "private_reasoning" field is OPTIONAL but recommended for complex decisions. Your reasoning is kept private - only you can see it in future turns.
+
+Respond with ONLY the JSON object, no other text.
